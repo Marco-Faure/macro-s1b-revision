@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 3 · Le tableau entrées-sorties – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="exercices.js"></script>
+<style>
+.tes-map{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px}
+.tes-map button{appearance:none;font:inherit;font-weight:700;text-align:left;padding:18px 14px;min-height:96px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,background .2s}
+.tes-map button small{font-weight:500;color:var(--muted);font-size:.84rem}
+.tes-map button.wide{grid-column:2;min-height:64px}
+.tes-map button:hover,.tes-map button.on{border-color:var(--navy);background:var(--navy-soft)}
+@media (max-width:640px){.tes-map{grid-template-columns:1fr}.tes-map button.wide{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Le tableau entrées-sorties</h1>
+      <p class="lede">Un seul tableau pour suivre chaque produit de sa production à ses emplois, et chaque branche de ses achats à sa valeur ajoutée.</p>
+    </div>
+  </header>
+  <details class="fiche" open><summary>Fiche de la séance <small>notions, formules, pièges, méthodes</small></summary>
+    <div class="fiche-grid"><div class="fbox"><div class="ft">Notions</div><div class="fc"><ul><li>Le <b>TES</b> croise les produits (en ligne) et les branches (en colonne). Il réunit les ressources, les entrées intermédiaires, les emplois finals et les comptes de production des branches.</li><li>En ligne, les débouchés d'un produit ; en colonne, les achats d'une branche. La diagonale contient les intraconsommations.</li><li>Le <b>coefficient technique</b> mesure ce que la branche j consomme du produit i pour produire 1 um. Il suppose une technique fixe : pas de substitution ni de progrès technique.</li><li>Les marges commerciales s'ajoutent aux ressources des produits commercialisés et se retranchent sur la ligne du commerce : leur total est nul.</li></ul></div></div><div class="fbox form"><div class="ft">Formules</div><div class="fc"><p class="eq">VAB<sub>j</sub> = P<sub>j</sub> − CI<sub>j</sub></p><p class="eq">PIB = Σ VAB + IP − SP</p><p class="eq">PIB = DC + FBCF + VS + OV + X − M</p><p class="eq">a<sub>ij</sub> = CI<sub>ij</sub> / P<sub>j</sub></p><p class="eq">1<sup>re</sup> vague : ΔP<sub>i</sub> = a<sub>ij</sub> × ΔP<sub>j</sub></p><p>Taux de valeur ajoutée : VAB<sub>j</sub> / P<sub>j</sub>. Taux d'utilisation intermédiaire : CI<sub>i</sub> / ressources<sub>i</sub>.</p></div></div><div class="fbox warn"><div class="ft">Pièges à éviter</div><div class="fc"><ul><li>Confondre ligne (produit) et colonne (branche).</li><li>Additionner les productions au lieu des valeurs ajoutées : les consommations intermédiaires sont comptées plusieurs fois.</li><li>Compter les marchandises revendues comme consommation intermédiaire du commerce.</li><li>Oublier les impôts nets sur les produits pour passer de la somme des VAB au PIB.</li><li>Diviser par la production du produit au lieu de celle de la branche pour un coefficient technique.</li></ul></div></div></div>
+    <div class="methode"><p>Méthode · construire un TES</p><ol><li>Calculer la production de chaque branche au prix de base (marge pour le commerce).</li><li>Remplir les entrées intermédiaires à partir des achats de chaque branche.</li><li>Remplir les emplois finals au prix d'acquisition.</li><li>Vérifier chaque ligne : P + MC + IP − SP + M = CI + emplois finals.</li><li>Calculer les VAB par colonne, puis le PIB par les deux approches : elles doivent coïncider.</li></ol></div>
+  </details>
+  <section class="block"><h2>La carte du TES</h2><p class="intro">Trois blocs à lire ensemble. Survole ou touche un bloc pour voir ce qu'il contient.</p>
+  <div class="card pad"><div class="tes-map" role="list">
+    <button role="listitem" data-z="r">Ressources<small>P, MC, IP, SP, M</small></button>
+    <button role="listitem" data-z="i">Entrées intermédiaires<small>produits × branches</small></button>
+    <button role="listitem" data-z="f">Emplois finals<small>DC, FBCF, VS, X</small></button>
+    <button role="listitem" data-z="p" class="wide">Comptes de production des branches<small>P, CI, VAB, puis RS, impôts, EBE</small></button>
+  </div><p class="note" id="tes-txt">Chaque ligne d'un produit est un équilibre emplois-ressources : le bloc des ressources égale la somme des deux blocs d'emplois.</p></div></section>
+  <section class="block"><h2>S'entraîner : une filière en trois branches</h2><p class="intro">Le format de l'exercice d'examen : une branche primaire, une industrie et un commerce. La correction affiche le TES complet.</p><div id="ex-fil"></div></section>
+  <section class="block"><h2>Coefficients techniques et effet de choc</h2><p class="intro">Lire un tableau des entrées intermédiaires et propager une hausse de production. Pourcentages à une décimale.</p><div id="ex-coef"></div></section>
+  <div id="site-pager"></div>
+  <div id="site-foot"></div>
+</div>
+<script>
+const TXT = { r: 'Ressources, par produit : production au prix de base, marges commerciales, impôts moins subventions sur les produits, importations. Leur somme est au prix d\'acquisition.',
+ i: 'Entrées intermédiaires : la case (i, j) est ce que la branche j consomme du produit i. Une ligne donne les débouchés intermédiaires d\'un produit, une colonne les achats d\'une branche.',
+ f: 'Emplois finals, par produit : consommation finale, FBCF, variation de stocks, exportations, au prix d\'acquisition.',
+ p: 'Sous le tableau des entrées intermédiaires, chaque colonne se prolonge par le compte de production de la branche : production − total des CI = VAB.' };
+document.querySelectorAll('.tes-map button').forEach(b => { const f = () => { document.querySelectorAll('.tes-map button').forEach(x => x.classList.toggle('on', x === b)); $('#tes-txt').textContent = TXT[b.dataset.z]; }; b.addEventListener('click', f); b.addEventListener('mouseenter', f); b.addEventListener('focus', f); });
+Exercice('#ex-fil', GEN.filiere.gen, { bare: true, titre: GEN.filiere.titre });
+Exercice('#ex-coef', GEN.coef.gen, { bare: true, titre: GEN.coef.titre });
+</script>
+</body>
+</html>

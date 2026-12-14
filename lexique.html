@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sigles – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<style>
+.search{font:inherit;font-size:1rem;width:min(100%,420px);padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;margin:0 0 22px}
+.search:focus{border-color:var(--ink);outline:none}
+.lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 32px}
+.lex div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lex dt{font-family:var(--serif);font-weight:600;font-size:1.1rem}
+.lex dd{margin:0;font-size:.94rem}
+.lex dd small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.vide{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Sigles</h1>
+      <p class="lede">À l'examen, un sigle doit être explicité la première fois qu'on l'emploie. Les voici tous, avec la séance où ils apparaissent.</p>
+    </div>
+  </header>
+  <input class="search" id="q" type="search" placeholder="Chercher un sigle ou un mot" aria-label="Chercher un sigle">
+  <dl class="lex" id="lex"></dl>
+  <p class="vide" id="vide" hidden>Aucun sigle ne correspond.</p>
+  <div id="site-foot"></div>
+</div>
+<script>
+const L = [
+ ['APU', 'Administrations publiques : APUC (centrales), APUL (locales), ASSO (sécurité sociale).', 1],
+ ['BF', 'Besoin de financement : solde négatif du compte de capital.', 4],
+ ['CCF', 'Consommation de capital fixe : usure du capital au cours de l\'année.', 2],
+ ['CF', 'Capacité de financement : solde positif du compte de capital.', 4],
+ ['CI', 'Consommation intermédiaire : biens et services détruits ou transformés au cours de la production.', 2],
+ ['DC', 'Dépense de consommation finale.', 2],
+ ['EB', 'Épargne brute : RDB moins consommation finale.', 4],
+ ['EBE', 'Excédent brut d\'exploitation : solde du compte d\'exploitation des sociétés.', 4],
+ ['FAB', 'Franco à bord : prix des exportations à la frontière du pays exportateur.', 2],
+ ['CAF', 'Coût, assurance, fret : prix des importations à la frontière du pays importateur.', 2],
+ ['FBC', 'Formation brute de capital : FBCF, variation de stocks et objets de valeur.', 2],
+ ['FBCF', 'Formation brute de capital fixe : acquisition d\'actifs utilisés plus d\'un an.', 2],
+ ['IP', 'Impôts sur les produits (TVA, accises).', 2],
+ ['ISBLSM', 'Institutions sans but lucratif au service des ménages.', 1],
+ ['M', 'Importations.', 2],
+ ['MC', 'Marges commerciales.', 2],
+ ['MT', 'Marges de transport.', 2],
+ ['NAF', 'Nomenclature d\'activités française, qui définit les branches.', 1],
+ ['OF', 'Opérations financières : variations de créances et de dettes.', 1],
+ ['OP', 'Opérations sur les produits.', 1],
+ ['OR', 'Opérations de répartition, primaire ou secondaire.', 1],
+ ['OV', 'Objets de valeur.', 2],
+ ['P', 'Production.', 2],
+ ['PIB', 'Produit intérieur brut : richesse créée sur le territoire au cours de l\'année.', 5],
+ ['PMC', 'Propension moyenne à consommer : DC / RDB.', 5],
+ ['PMS', 'Propension moyenne à épargner, ou taux d\'épargne des ménages : EB / RDB.', 5],
+ ['PPA', 'Parités de pouvoir d\'achat.', 5],
+ ['RDB', 'Revenu disponible brut : solde du compte de répartition secondaire.', 4],
+ ['RdM', 'Reste du monde : l\'ensemble des non-résidents en relation avec les résidents.', 1],
+ ['RMB', 'Revenu mixte brut : solde d\'exploitation des entrepreneurs individuels.', 4],
+ ['RNB', 'Revenu national brut : revenus primaires reçus par les résidents.', 5],
+ ['RS', 'Rémunération des salariés : salaires et cotisations sociales.', 4],
+ ['SBRP', 'Solde brut des revenus primaires.', 4],
+ ['SCN', 'Système de comptabilité nationale des Nations unies.', 1],
+ ['SEC', 'Système européen des comptes (SEC 2010).', 1],
+ ['SF', 'Sociétés financières.', 1],
+ ['SIFIM', 'Services d\'intermédiation financière indirectement mesurés.', 2],
+ ['SNF', 'Sociétés non financières.', 1],
+ ['SP', 'Subventions sur les produits.', 2],
+ ['TEE', 'Tableau économique d\'ensemble.', 5],
+ ['TES', 'Tableau des entrées-sorties.', 3],
+ ['TVA', 'Taxe sur la valeur ajoutée, un impôt sur les produits.', 2],
+ ['UPH', 'Unité de production homogène : elle ne fabrique qu\'un produit.', 1],
+ ['VAB', 'Valeur ajoutée brute : production moins consommations intermédiaires.', 3],
+ ['VS', 'Variation de stocks.', 2],
+ ['X', 'Exportations.', 2]
+].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function show() {
+  const q = norm($('#q').value.trim());
+  const r = L.filter(x => !q || norm(x[0] + ' ' + x[1]).includes(q));
+  $('#lex').innerHTML = r.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}<small><a href="seance${x[2]}.html">Séance ${x[2]}</a></small></dd></div>`).join('');
+  $('#vide').hidden = r.length > 0;
+}
+$('#q').addEventListener('input', show);
+show();
+</script>
+</body>
+</html>

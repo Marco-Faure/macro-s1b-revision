@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sujet type – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="exercices.js"></script>
+<style>
+.chrono{display:flex;align-items:center;gap:10px}
+.chrono b{font-family:var(--serif);font-weight:600;font-size:1.8rem;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.partie{margin-bottom:44px}
+.partie h2 small{font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--muted);margin-left:8px}
+.qc{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:0 0 18px}
+.qc p{margin:0 0 8px;max-width:74ch}
+.qc .lim{color:var(--muted);font-size:.86rem}
+.qc textarea{font:inherit;font-size:.95rem;width:100%;max-width:74ch;min-height:84px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;resize:vertical}
+.qc textarea:focus{border-color:var(--ink);outline:none}
+.qc .rep{max-width:74ch;margin-top:8px;padding:10px 14px;border-left:3px solid var(--forest);background:var(--forest-soft);border-radius:0 10px 10px 0;font-size:.95rem}
+.qc.vu{border-left-color:var(--forest)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Sujet type</h1>
+      <p class="lede">Un sujet au format de l'examen : questions de cours, exercice sur une filière, analyse de comptes. Les questions et les chiffres changent à chaque tirage. Rédige d'abord, compare ensuite.</p>
+    </div>
+    <div class="side">
+      <div class="chrono"><b id="t">0:00</b><button class="btn ghost" id="go">Lancer le chrono</button></div>
+      <button class="btn" id="nouveau">Nouveau sujet</button>
+    </div>
+  </header>
+
+  <section class="partie">
+    <h2>Partie I · Questions de cours<small>4 points</small></h2>
+    <p class="intro">Respecte les limites de longueur et explicite les sigles que tu emploies.</p>
+    <div id="cours"></div>
+  </section>
+
+  <section class="partie">
+    <h2>Partie II · Exercice<small>8 points</small></h2>
+    <p class="intro">Construis les équilibres emplois-ressources et le TES au brouillon, puis reporte tes résultats. Pourcentages à une décimale.</p>
+    <div id="ex2"></div>
+  </section>
+
+  <section class="partie">
+    <h2>Partie III · Analyse de comptes<small>8 points</small></h2>
+    <p class="intro">Dresse la séquence des comptes, calcule les ratios, puis rédige deux phrases de commentaire.</p>
+    <div id="ex3"></div>
+    <div class="qc" id="com"></div>
+  </section>
+
+  <div id="site-foot"></div>
+</div>
+<script>
+const COURS = [
+ ['À partir de PIB = DC + FBCF + X − M, exprime le taux de croissance du PIB en fonction des contributions de ses composantes, en détaillant les étapes.', 4,
+  'PIB<sub>t</sub> − PIB<sub>t−1</sub> = ΔDC + ΔFBCF + ΔX − ΔM. On divise par PIB<sub>t−1</sub>, puis on fait apparaître chaque taux de croissance : g = (ΔDC / DC<sub>t−1</sub>) × (DC<sub>t−1</sub> / PIB<sub>t−1</sub>) + … − (ΔM / M<sub>t−1</sub>) × (M<sub>t−1</sub> / PIB<sub>t−1</sub>). Chaque contribution est le taux de croissance de la composante pondéré par sa part dans le PIB de l\'année précédente.'],
+ ['Les sociétés non financières ont-elles une consommation finale ? Quels secteurs en ont une ?', 2,
+  'Non : les sociétés consomment des biens et services pour produire (consommations intermédiaires). La dépense de consommation finale est le fait des ménages, des administrations publiques (APU) et des institutions sans but lucratif au service des ménages (ISBLSM).'],
+ ['Que signifie, pour une économie, un revenu national brut (RNB) par habitant supérieur au produit intérieur brut (PIB) par habitant ?', 3,
+  'Les résidents reçoivent du reste du monde plus de revenus primaires (salaires, intérêts, dividendes) qu\'ils ne lui en versent : le revenu par habitant dépasse la production par habitant. C\'est le cas d\'un pays dont les entreprises détiennent beaucoup de filiales à l\'étranger.'],
+ ['Définis l\'excédent brut d\'exploitation (EBE) et indique de quel compte il est le solde.', 3,
+  'L\'EBE est la part de la valeur ajoutée qui reste au producteur après avoir rémunéré les salariés et payé les autres impôts sur la production, nets des subventions. Il est le solde du compte d\'exploitation.'],
+ ['Distingue prix de base et prix d\'acquisition. À quel prix évalue-t-on la production ?', 3,
+  'Le prix de base est ce que touche le producteur ; le prix d\'acquisition ce que paie l\'acheteur, y compris les impôts sur les produits nets de subventions et les marges commerciales et de transport. La production est évaluée au prix de base, les emplois au prix d\'acquisition.'],
+ ['Pourquoi ne peut-on pas calculer le PIB en additionnant les productions des branches ?', 3,
+  'Parce que la production d\'une branche inclut les biens et services achetés à d\'autres branches : les consommations intermédiaires seraient comptées plusieurs fois. On additionne donc les valeurs ajoutées (production moins CI), puis on ajoute les impôts nets de subventions sur les produits.'],
+ ['Qu\'est-ce qu\'une unité résidente ? Donne un exemple d\'unité présente sur le territoire mais non résidente.', 3,
+  'Une unité est résidente si son centre d\'intérêt économique est situé sur le territoire économique depuis au moins un an, quelle que soit sa nationalité. Exemples de non-résidents : un touriste étranger de passage, une ambassade étrangère.'],
+ ['Distingue la dépense de consommation finale et la consommation effective des ménages.', 3,
+  'La dépense de consommation compte ce que les ménages paient eux-mêmes. La consommation effective y ajoute les biens et services individualisables financés pour eux par les APU et les ISBLSM (éducation, santé).'],
+ ['Comment mesure-t-on la production d\'une banque ? Pourquoi ne retient-on pas les intérêts reçus ?', 3,
+  'Par les services d\'intermédiation financière indirectement mesurés (SIFIM) : intérêts reçus sur les prêts moins intérêts versés sur les dépôts, plus les commissions. Les intérêts reçus seuls mesurent un revenu, pas le service rendu : une partie rémunère les déposants.'],
+ ['Donne la définition du taux de marge utilisée par l\'Insee et deux facteurs qui le font baisser.', 3,
+  'Taux de marge = EBE / valeur ajoutée. Il baisse quand le salaire réel par tête augmente plus vite que la productivité, quand les cotisations employeurs ou les impôts sur la production augmentent, ou quand le prix de la valeur ajoutée baisse par rapport aux prix de consommation.'],
+ ['Que mesure un coefficient technique ? Quelle hypothèse suppose-t-il ?', 3,
+  'Le coefficient a<sub>ij</sub> = CI<sub>ij</sub> / P<sub>j</sub> mesure la quantité de produit i consommée par la branche j pour produire une unité. Il suppose une technique de production fixe (Leontief) : pas de substitution entre facteurs, pas de progrès technique, rendements constants.'],
+ ['Pourquoi la somme des capacités et besoins de financement de tous les secteurs résidents et du reste du monde est-elle nulle ?', 3,
+  'Ce qu\'un secteur ne dépense pas, il le prête à un autre : chaque capacité de financement a pour contrepartie un besoin de financement ailleurs. Si la nation a une capacité de financement, le reste du monde a un besoin de même montant.']
+];
+const COMM = ['Commente le taux de marge et le taux d\'autofinancement que tu viens de calculer. (5 lignes)',
+  'Un taux de marge élevé ne veut pas dire des profits élevés pour les actionnaires : l\'EBE doit encore financer les intérêts, les dividendes, l\'impôt sur les sociétés et l\'investissement. Un taux d\'autofinancement supérieur à 100 % indique que l\'épargne couvre l\'investissement et dégage une capacité de financement ; inférieur à 100 %, les SNF doivent emprunter. Une hausse peut aussi venir d\'une baisse de l\'investissement.'];
+const qc = (x, i) => `<div class="qc"><p>${i}) ${x[0]} <span class="lim">(${x[1]} lignes)</span></p><textarea aria-label="Ta réponse"></textarea><div class="row"><button class="btn ghost" data-r>Voir un corrigé</button></div><div class="rep" hidden>${x[2]}</div></div>`;
+const frais = s => { const o = $(s), n = o.cloneNode(false); o.replaceWith(n); return n; };
+function sujet() {
+  $('#cours').innerHTML = shuffle(COURS).slice(0, 4).map((x, i) => qc(x, i + 1)).join('');
+  Exercice(frais('#ex2'), GEN.filiere.gen, { bare: true, titre: 'Une filière en trois branches' });
+  Exercice(frais('#ex3'), GEN.snf.gen, { bare: true, titre: 'Séquence des comptes des SNF' });
+  $('#com').outerHTML = `<div class="qc" id="com"><p>${COMM[0].replace(' (5 lignes)', '')} <span class="lim">(5 lignes)</span></p><textarea aria-label="Ton commentaire"></textarea><div class="row"><button class="btn ghost" data-r>Voir des éléments de corrigé</button></div><div class="rep" hidden>${COMM[1]}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b) return;
+  const box = b.closest('.qc'), r = box.querySelector('.rep'); r.hidden = !r.hidden; box.classList.toggle('vu', !r.hidden);
+  b.textContent = r.hidden ? 'Voir un corrigé' : 'Masquer le corrigé';
+});
+let t0 = null, acc = 0, tick = null;
+const aff = () => { const s = Math.floor((acc + (t0 ? Date.now() - t0 : 0)) / 1000); $('#t').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+$('#go').addEventListener('click', () => {
+  if (t0) { acc += Date.now() - t0; t0 = null; clearInterval(tick); $('#go').textContent = 'Reprendre'; }
+  else { t0 = Date.now(); tick = setInterval(aff, 500); $('#go').textContent = 'Pause'; }
+  aff();
+});
+$('#nouveau').addEventListener('click', () => { sujet(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+sujet();
+</script>
+</body>
+</html>

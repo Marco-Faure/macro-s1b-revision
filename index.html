@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réviser la comptabilité nationale – Macroéconomie S1B</title>
+<meta name="description" content="Fiches des cinq séances et exercices interactifs de comptabilité nationale pour le cours de macroéconomie S1B.">
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<style>
+.hero{padding:clamp(16px,4vw,44px) 0 clamp(18px,3vw,30px)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:.95;letter-spacing:-.02em;margin:0}
+.hero h1 span{display:block;color:var(--muted);font-weight:400;font-style:italic;font-size:.5em;margin-top:.3em}
+.hero p{max-width:62ch;color:var(--muted);margin:20px 0 0;font-size:1.05rem}
+.circuit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:22px 0 0;font-size:.86rem;color:var(--muted)}
+.circuit b{font-family:var(--serif);font-weight:600;font-size:1rem;color:var(--ink);padding:3px 11px;border:1px solid var(--line);border-radius:99px}
+.k{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:38px 0 14px}
+.seances{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.seances a{display:flex;flex-direction:column;gap:6px;height:100%;border:1px solid var(--line);border-radius:18px;padding:16px 18px 18px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.seances a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.seances .n{font-family:var(--serif);font-weight:600;font-size:2.6rem;line-height:1;color:var(--navy)}
+.seances h2{font-size:1.25rem;margin:0}
+.seances p{margin:0;color:var(--muted);font-size:.92rem}
+.seances small{margin-top:auto;padding-top:6px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.rev a{display:block;border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:inherit;transition:border-color .2s}
+.rev a:hover{border-color:var(--ink)}
+.rev b{font-family:var(--serif);font-weight:600;font-size:1.2rem;display:block;margin-bottom:4px}
+.rev span{color:var(--muted);font-size:.92rem}
+.rev a.go{background:var(--ink);border-color:var(--ink);color:#fff}
+.rev a.go span{color:#C9CED6}
+@media (prefers-reduced-motion:reduce){.seances a{transition:none}.seances a:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <section class="hero">
+    <h1>Comptabilité nationale<span>Réviser les séances, s'entraîner aux exercices</span></h1>
+    <p>Une fiche par séance pour retrouver les définitions, les formules et les pièges, puis des exercices dont les chiffres changent à chaque tirage, avec vérification et correction détaillée.</p>
+    <div class="circuit" aria-label="Fil du cours"><b>Agents</b>→<b>Produits</b>→<b>TES</b>→<b>Séquence des comptes</b>→<b>TEE</b></div>
+  </section>
+
+  <p class="k">Les cinq séances</p>
+  <ul class="seances">
+    <li><a href="seance1.html"><span class="n">1</span><h2>Agents et opérations</h2><p>Résidence, secteurs institutionnels, trois catégories d'opérations, valeur et volume.</p><small>Fiche · 2 jeux de classement · 1 exercice</small></a></li>
+    <li><a href="seance2.html"><span class="n">2</span><h2>Opérations sur les produits</h2><p>Production, prix de base, emplois et équilibre emplois-ressources.</p><small>Fiche · 1 jeu · 3 exercices</small></a></li>
+    <li><a href="seance3.html"><span class="n">3</span><h2>Le tableau entrées-sorties</h2><p>Lire et construire un TES, coefficients techniques, PIB par deux approches.</p><small>Fiche · 2 exercices</small></a></li>
+    <li><a href="seance4.html"><span class="n">4</span><h2>La séquence des comptes</h2><p>De la production à la capacité de financement, secteur par secteur.</p><small>Fiche · 1 jeu · 2 exercices</small></a></li>
+    <li><a href="seance5.html"><span class="n">5</span><h2>TEE, agrégats et ratios</h2><p>PIB et RNB, contributions à la croissance, ratios d'analyse.</p><small>Fiche · 1 jeu · 4 exercices</small></a></li>
+  </ul>
+
+  <p class="k">Réviser</p>
+  <div class="rev">
+    <a href="cartes.html"><b>Cartes et QCM</b><span>Retourner des cartes ou se tester en dix questions.</span></a>
+    <a href="exercices.html"><b>Générateur d'exercices</b><span>Composer une feuille sur les thèmes de son choix, l'imprimer avec ou sans corrigé.</span></a>
+    <a href="lexique.html"><b>Sigles</b><span>Tous les sigles du cours, avec leur définition.</span></a>
+    <a href="examen.html" class="go"><b>Sujet type</b><span>Un sujet au format de l'examen, chronométré, renouvelé à chaque tirage.</span></a>
+  </div>
+
+  <div id="site-foot"></div>
+</div>
+</body>
+</html>

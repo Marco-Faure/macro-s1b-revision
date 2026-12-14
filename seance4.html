@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 4 · La séquence des comptes – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="exercices.js"></script>
+<style>
+.perruc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--faint)}
+.perruc button{appearance:none;font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-width:96px;color:var(--ink)}
+.perruc button b{font-family:var(--serif);font-size:1.5rem;line-height:1}
+.perruc button small{font-size:.76rem;color:var(--muted);font-weight:600}
+.perruc button:hover{border-color:var(--ink)}
+.perruc button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.perruc button[aria-pressed="true"] small{color:#C9CED6}
+.duo .num div:last-child{font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>La séquence des comptes</h1>
+      <p class="lede">Suivre le revenu d'un secteur, de la valeur ajoutée qu'il crée jusqu'à ce qu'il prête ou emprunte au reste de l'économie.</p>
+    </div>
+  </header>
+  <details class="fiche" open><summary>Fiche de la séance <small>notions, formules, pièges, méthodes</small></summary>
+    <div class="fiche-grid"><div class="fbox"><div class="ft">Notions</div><div class="fc"><ul><li>La <b>séquence des comptes</b> décrit, pour chaque secteur, la formation, la répartition et l'utilisation du revenu. Le solde d'un compte est la première ressource du suivant.</li><li>Emplois à gauche, ressources à droite. Une opération de répartition s'inscrit deux fois : en emploi chez qui verse, en ressource chez qui reçoit.</li><li>La rémunération des salariés inclut les cotisations ; les cotisations sont ensuite un emploi des ménages.</li><li>Le <b>revenu mixte</b> est le solde d'exploitation des entrepreneurs individuels : il rémunère leur travail et leur capital.</li><li>Les SNF et les SF n'ont pas de consommation finale : leur RDB est égal à leur épargne brute.</li></ul></div></div><div class="fbox form"><div class="ft">Formules</div><div class="fc"><p class="eq">VAB = P − CI</p><p class="eq">EBE = VAB − RS − (impôts sur la production − subventions)</p><p class="eq">SBRP = EBE + RS reçue + revenus de la propriété nets</p><p class="eq">RDB = SBRP − impôts courants − cotisations + prestations</p><p class="eq">EB = RDB − DC</p><p class="eq">CF/BF = EB + transferts en capital nets − FBCF − VS</p></div></div><div class="fbox warn"><div class="ft">Pièges à éviter</div><div class="fc"><ul><li>Inscrire les cotisations sociales en emploi de l'employeur au-delà de la rémunération des salariés.</li><li>Mettre la TVA dans le compte d'exploitation d'une entreprise, ou l'impôt sur les sociétés dans son compte d'exploitation.</li><li>Donner une consommation finale aux SNF.</li><li>Inscrire la capacité de financement en ressource : elle figure à gauche, négative pour un besoin.</li><li>Confondre amortissements ou bénéfice comptable avec des opérations de la séquence.</li></ul></div></div></div>
+    <div class="methode"><p>Méthode · dresser une séquence de comptes</p><ol><li>Classer chaque opération et repérer si elle est un emploi ou une ressource du secteur.</li><li>Évaluer la production au prix de base, ou au coût pour la production non marchande.</li><li>Remplir les comptes dans l'ordre P, E, R, R, U, C, en reportant chaque solde.</li><li>Vérifier : CF/BF = EB + transferts en capital nets − investissement.</li></ol></div>
+  </details>
+  <section class="block"><h2>Les six comptes en un coup d'œil</h2><p class="intro">PERRUC : production, exploitation, répartition primaire, répartition secondaire, utilisation du revenu, capital. Touche un compte pour voir ce qui entre et ce qui sort.</p>
+  <div class="card pad"><div class="perruc" role="group" aria-label="Comptes"></div><div class="duo" style="margin-top:14px"><div class="num navy"><div class="h">Emplois</div><div id="pe-e"></div></div><div class="num forest"><div class="h">Ressources</div><div id="pe-r"></div></div></div><p class="note" id="pe-s"></p></div></section>
+  <section class="block"><h2>Dans quel compte ?</h2><p class="intro">Une même opération change de compte selon le secteur et selon qu'il verse ou reçoit.</p><div id="tri-comptes"></div></section>
+  <section class="block"><h2>Séquence des ménages</h2><p class="intro">Du compte de production au besoin ou à la capacité de financement.</p><div id="ex-men"></div></section>
+  <section class="block"><h2>Séquence des SNF</h2><p class="intro">Attention aux opérations qui ne figurent dans aucun compte des producteurs.</p><div id="ex-snf"></div></section>
+  <div id="site-pager"></div>
+  <div id="site-foot"></div>
+</div>
+<script>
+const PE = [
+ ['P', 'Production', 'Consommations intermédiaires', 'Production', 'Valeur ajoutée brute (VAB)'],
+ ['E', 'Exploitation', 'Rémunération des salariés ; autres impôts sur la production moins subventions', 'VAB', 'Excédent brut d\'exploitation (EBE) ou revenu mixte (RMB)'],
+ ['R', 'Répartition primaire', 'Revenus de la propriété versés (intérêts, dividendes)', 'EBE ; rémunération des salariés reçue ; impôts sur la production et les importations (APU) ; revenus de la propriété reçus', 'Solde des revenus primaires (SBRP)'],
+ ['R', 'Répartition secondaire', 'Impôts sur le revenu et le patrimoine ; cotisations ; prestations versées ; autres transferts', 'SBRP ; impôts et cotisations (APU) ; prestations (ménages)', 'Revenu disponible brut (RDB)'],
+ ['U', 'Utilisation du revenu', 'Dépense de consommation finale', 'RDB', 'Épargne brute (EB)'],
+ ['C', 'Capital', 'FBCF ; variation de stocks ; objets de valeur ; terrains', 'Épargne brute ; transferts en capital nets', 'Capacité (+) ou besoin (−) de financement']];
+const pr = document.querySelector('.perruc');
+pr.innerHTML = PE.map((c, i) => `<button data-i="${i}" aria-pressed="${i === 0}"><b>${c[0]}</b><small>${c[1]}</small></button>`).join('<span aria-hidden="true">→</span>');
+const showPE = i => { const c = PE[i]; $('#pe-e').textContent = c[2]; $('#pe-r').textContent = c[3]; $('#pe-s').innerHTML = `Solde : <b>${c[4]}</b>` + (i < 5 ? ', reporté en ressource du compte suivant.' : '. Il se retrouve dans le compte financier.'); pr.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); };
+pr.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPE(+b.dataset.i); });
+showPE(0);
+
+Tri('#tri-comptes', [
+ ['La rémunération des salariés, pour la SNF qui la verse', 1, 'Emploi du compte d\'exploitation de l\'employeur.'],
+ ['La rémunération des salariés, pour les ménages qui la reçoivent', 2, 'Ressource du compte de répartition primaire des ménages.'],
+ ['L\'impôt sur les sociétés, pour une SNF', 3, 'Impôt sur le revenu : répartition secondaire.'],
+ ['Les dividendes versés par une SNF', 2, 'Revenu de la propriété : répartition primaire.'],
+ ['Les intérêts reçus par les ménages', 2, 'Revenu de la propriété : répartition primaire.'],
+ ['La TVA, pour les APU', 2, 'Les impôts sur les produits sont une ressource du compte de répartition primaire des APU.'],
+ ['La taxe foncière payée par une SNF', 1, 'Autre impôt sur la production : compte d\'exploitation.'],
+ ['Les prestations sociales reçues par les ménages', 3, 'Transfert de redistribution.'],
+ ['Les cotisations sociales, pour les ménages', 3, 'Emploi du compte de répartition secondaire des ménages.'],
+ ['La consommation finale des ménages', 4, 'Compte d\'utilisation du revenu disponible.'],
+ ['L\'achat d\'un logement neuf par un ménage', 5, 'FBCF : compte de capital.'],
+ ['La variation de stocks d\'une SNF', 5, 'Elle fait partie de l\'investissement : compte de capital.'],
+ ['Les consommations intermédiaires d\'une SNF', 0, 'Emploi du compte de production.'],
+ ['Les subventions d\'exploitation reçues par une SNF', 1, 'Elles viennent en déduction des impôts sur la production, dans le compte d\'exploitation.'],
+ ['L\'impôt sur le revenu, pour les APU', 3, 'Ressource du compte de répartition secondaire des APU.'],
+ ['La consommation finale des APU', 4, 'Les APU consomment leur production non marchande.'],
+ ['Une aide à l\'investissement versée par l\'État à une SNF', 5, 'Transfert en capital.'],
+ ['La production non marchande des APU', 0, 'Ressource du compte de production, évaluée au coût.']
+], ['Production', 'Exploitation', 'Répartition primaire', 'Répartition secondaire', 'Utilisation du revenu', 'Capital'], { titre: 'Comptes', n: 10 });
+Exercice('#ex-men', GEN.menages.gen, { bare: true, titre: GEN.menages.titre });
+Exercice('#ex-snf', GEN.snf.gen, { bare: true, titre: GEN.snf.titre });
+</script>
+</body>
+</html>
