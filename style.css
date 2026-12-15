@@ -173,3 +173,14 @@ table.grid .opc,table.grid td.lab.sep{border-left:1px solid var(--faint);border-
 .etape > h2 .k{display:block;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .recit{max-width:76ch}
 .recit p{margin:0 0 10px}
+
+/* Thème de Noël (activé par commun.js du 1er décembre au 6 janvier) */
+.noel .site .home::after{content:"✦";color:#B6321C;margin-left:7px;font-size:.8em}
+.noel .circuit .dot{fill:#B6321C}
+.noel .circuit .dot.r{fill:#1F7A4D}
+.noel .hero .fetes{margin-top:10px;font-size:.92rem;color:#1F7A4D}
+.neige{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.neige i{position:absolute;top:-12px;border-radius:50%;background:#C9D2DC;opacity:.75;animation:tombe linear infinite}
+@keyframes tombe{to{transform:translate(var(--dx),105vh)}}
+.noel .wrap{position:relative;z-index:1}
+@media print{.neige{display:none}.noel .site .home::after{content:none}}

@@ -174,3 +174,22 @@ function Tri(sel, items, cats, o = {}) {
   });
   start();
 }
+
+/* ---------- Thème de Noël, du 1er décembre au 6 janvier ---------- */
+(() => {
+  const d = new Date(), mo = d.getMonth(), j = d.getDate();
+  if (!(mo === 11 || (mo === 0 && j <= 6))) return;
+  document.documentElement.classList.add('noel');
+  const neige = () => {
+    if (PAGE !== 'index.html' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const n = document.createElement('div'); n.className = 'neige'; n.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 36; i++) {
+      const f = document.createElement('i'), s = 3 + Math.random() * 4;
+      f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s;--dx:${(Math.random() - .5) * 80}px`;
+      n.appendChild(f);
+    }
+    document.body.prepend(n);
+    const h = document.querySelector('.hero p'); if (h) h.insertAdjacentHTML('afterend', '<p class="fetes">Bonnes fêtes et bonnes révisions.</p>');
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', neige); else neige();
+})();
