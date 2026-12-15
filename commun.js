@@ -39,7 +39,7 @@ function sitePager() {
 function siteFill() {
   const n = document.getElementById('site-nav'); if (n) n.outerHTML = siteNav();
   const p = document.getElementById('site-pager'); if (p) p.outerHTML = sitePager();
-  const f = document.getElementById('site-foot'); if (f) f.outerHTML = `<footer>${SITE.auteur}. ${SITE.titre}, ${SITE.sous}, Université Paris Dauphine-PSL. Les économies, les cas et les chiffres des exercices sont fictifs.</footer>`;
+  const f = document.getElementById('site-foot'); if (f) f.outerHTML = `<footer>${SITE.auteur}. ${SITE.titre}, ${SITE.sous}, Université Paris Dauphine-PSL. Fondé sur le cours dirigé par Céline Lasnier, Fabien Tripier et Romain Galgani. Les économies, les cas et les chiffres des exercices sont fictifs.</footer>`;
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', siteFill); else siteFill();
 

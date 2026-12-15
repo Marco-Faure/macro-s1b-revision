@@ -26,6 +26,6 @@ Site : https://marco-faure.github.io/macro-s1b-revision/
 
 Le site est statique, sans dépendance ni compilation : il suffit de déposer les fichiers sur la branche `main`, GitHub Pages les publie.
 
-Les cas et les chiffres des exercices sont fictifs.
+Fondé sur le cours de Macroéconomie S1B de l'Université Paris Dauphine-PSL, dirigé par Céline Lasnier, Fabien Tripier et Romain Galgani. Les cas et les chiffres des exercices sont fictifs.
 
 © 2026 Marc-Antoine Faure Colonna d'Istria. Polices Instrument Sans et STIX Two Text sous licence SIL Open Font License (fichiers `*-OFL.txt`).
