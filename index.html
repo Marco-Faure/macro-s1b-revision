@@ -4,62 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Réviser la comptabilité nationale – Macroéconomie S1B</title>
-<meta name="description" content="Fiches, exercices interactifs, générateur de TES et de TEE et cas de synthèse pour réviser la comptabilité nationale (macroéconomie S1B).">
+<meta name="description" content="Fiches, exercices et cas de synthèse pour le cours de macroéconomie S1B.">
 <meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
 <link rel="stylesheet" href="style.css">
 <script src="commun.js"></script>
 <style>
-.hero{margin:44px 0 40px;max-width:62ch}
-.hero h1{font-size:clamp(2.4rem,5.5vw,3.6rem);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center;margin:30px 0 34px}
+.hero h1{font-size:clamp(2.3rem,5vw,3.4rem);margin:0 0 12px}
 .hero p{color:var(--muted);margin:0;font-size:1.05rem}
-.grp{margin-bottom:38px}
-.grp h2{font-size:1.25rem;margin:0 0 10px}
+.circuit{width:100%;height:auto;display:block}
+.circuit text{font-family:var(--sans)}
+.circuit .nd rect{fill:#fff;stroke:var(--ink);stroke-width:1.2}
+.circuit .nd text{font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.circuit .fl{fill:none;stroke:var(--line);stroke-width:1.5}
+.circuit .lb{font-size:11px;fill:var(--muted)}
+.circuit .dot{fill:var(--accent)}
+.circuit .dot.r{fill:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:22px}
+.cols h2{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{margin:0 0 7px}
+.cols a{color:var(--ink);text-decoration:none}
+.cols a:hover{text-decoration:underline;text-underline-offset:4px}
+.cols small{color:var(--muted);margin-right:6px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.circuit .dot{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="site-nav"></div>
   <section class="hero">
-    <h1>Comptabilité nationale</h1>
-    <p>Des fiches pour revoir le cours, des exercices dont les chiffres changent à chaque tirage, et deux économies inventées à reconstruire de bout en bout.</p>
+    <div>
+      <h1>Comptabilité nationale</h1>
+      <p>Fiches, exercices et cas de synthèse pour le cours de macroéconomie S1B.</p>
+    </div>
+    <svg class="circuit" viewBox="0 0 540 300" role="img" aria-label="Circuit économique : flux entre ménages, sociétés, administrations et reste du monde">
+      <defs>
+        <path id="f1" d="M140 142 C 220 104, 300 104, 380 142"/>
+        <path id="f2" d="M380 158 C 300 196, 220 196, 140 158"/>
+        <path id="f3" d="M70 130 C 70 70, 150 38, 222 36"/>
+        <path id="f4" d="M222 52 C 172 62, 128 92, 114 130"/>
+        <path id="f5" d="M450 170 C 450 232, 372 264, 298 264"/>
+        <path id="f6" d="M298 248 C 348 238, 394 208, 406 170"/>
+      </defs>
+      <use href="#f1" class="fl"/><use href="#f2" class="fl"/><use href="#f3" class="fl"/><use href="#f4" class="fl"/><use href="#f5" class="fl"/><use href="#f6" class="fl"/>
+      <text class="lb" x="300" y="106" text-anchor="middle">consommation</text>
+      <text class="lb" x="260" y="204" text-anchor="middle">salaires, dividendes</text>
+      <text class="lb" x="64" y="80" text-anchor="end">impôts</text>
+      <text class="lb" x="146" y="98">prestations</text>
+      <text class="lb" x="456" y="236">exportations</text>
+      <text class="lb" x="378" y="222" text-anchor="end">importations</text>
+      <g class="nd"><rect x="40" y="130" width="100" height="40" rx="8"/><text x="90" y="150">Ménages</text></g>
+      <g class="nd"><rect x="380" y="130" width="100" height="40" rx="8"/><text x="430" y="150">SNF</text></g>
+      <g class="nd"><rect x="222" y="20" width="76" height="40" rx="8"/><text x="260" y="40">APU</text></g>
+      <g class="nd"><rect x="222" y="244" width="76" height="40" rx="8"/><text x="260" y="264">RdM</text></g>
+      <circle class="dot" r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle>
+      <circle class="dot" r="4"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle>
+      <circle class="dot r" r="4"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle>
+      <circle class="dot r" r="4"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle>
+      <circle class="dot r" r="3.5"><animateMotion dur="2.8s" begin="-.7s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></circle>
+      <circle class="dot" r="3.5"><animateMotion dur="2.8s" begin="-2s" repeatCount="indefinite"><mpath href="#f4"/></animateMotion></circle>
+      <circle class="dot" r="3.5"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite"><mpath href="#f5"/></animateMotion></circle>
+      <circle class="dot r" r="3.5"><animateMotion dur="3s" begin="-2.4s" repeatCount="indefinite"><mpath href="#f6"/></animateMotion></circle>
+    </svg>
   </section>
 
-  <section class="grp">
-    <h2>Fiches</h2>
-    <ul class="liste">
-      <li><a href="fiches.html"><span class="n">1–5</span><b>Définitions, formules, méthodes, pièges</b><span class="go">→</span><span class="d">Une fiche par séance, sur une seule page.</span></a></li>
-    </ul>
-  </section>
-
-  <section class="grp">
-    <h2>S'entraîner</h2>
-    <ul class="liste">
-      <li><a href="seance1.html"><span class="n">1</span><b>Agents et opérations</b><span class="go">→</span><span class="d">Ranger les agents, classer les opérations, valeur et volume.</span></a></li>
-      <li><a href="seance2.html"><span class="n">2</span><b>Opérations sur les produits</b><span class="go">→</span><span class="d">Mesurer la production, prix de base, équilibre emplois-ressources.</span></a></li>
-      <li><a href="seance3.html"><span class="n">3</span><b>Le tableau entrées-sorties</b><span class="go">→</span><span class="d">Une filière au format de l'examen, coefficients techniques.</span></a></li>
-      <li><a href="seance4.html"><span class="n">4</span><b>La séquence des comptes</b><span class="go">→</span><span class="d">Dans quel compte, séquences des ménages et des SNF.</span></a></li>
-      <li><a href="seance5.html"><span class="n">5</span><b>TEE, agrégats et ratios</b><span class="go">→</span><span class="d">PIB ou RNB, contributions à la croissance, ratios.</span></a></li>
-      <li><a href="tableaux.html"><span class="n">∞</span><b>Reconstruire le TES et le TEE</b><span class="go">→</span><span class="d">Une économie tirée au hasard, des tableaux à remplir case par case.</span></a></li>
-    </ul>
-  </section>
-
-  <section class="grp">
-    <h2>Cas de synthèse</h2>
-    <ul class="liste">
-      <li><a href="cas1.html"><span class="n">A</span><b>Valdorne</b><span class="go">→</span><span class="d">Une république de montagne, ses éleveurs et sa fromagerie.</span></a></li>
-      <li><a href="cas2.html"><span class="n">B</span><b>Port-Ambre</b><span class="go">→</span><span class="d">Une île de pêcheurs, une conserverie et des travailleurs frontaliers.</span></a></li>
-    </ul>
-  </section>
-
-  <section class="grp">
-    <h2>Réviser</h2>
-    <ul class="liste">
-      <li><a href="cartes.html"><span class="n">?</span><b>Cartes et QCM</b><span class="go">→</span><span class="d">Retourner des cartes ou se tester en dix questions.</span></a></li>
-      <li><a href="examen.html"><span class="n">§</span><b>Sujet type</b><span class="go">→</span><span class="d">Au format de l'examen, chronométré.</span></a></li>
-      <li><a href="exercices.html"><span class="n">≡</span><b>Feuilles d'exercices</b><span class="go">→</span><span class="d">Composer une feuille et l'imprimer, avec ou sans corrigé.</span></a></li>
-      <li><a href="lexique.html"><span class="n">Aa</span><b>Sigles</b><span class="go">→</span><span class="d">Tous les sigles du cours.</span></a></li>
-    </ul>
-  </section>
+  <div class="cols">
+    <section>
+      <h2>Fiches</h2>
+      <ul>
+        <li><a href="fiches.html#s1"><small>1</small>Agents et opérations</a></li>
+        <li><a href="fiches.html#s2"><small>2</small>Opérations sur les produits</a></li>
+        <li><a href="fiches.html#s3"><small>3</small>Tableau entrées-sorties</a></li>
+        <li><a href="fiches.html#s4"><small>4</small>Séquence des comptes</a></li>
+        <li><a href="fiches.html#s5"><small>5</small>TEE, agrégats, ratios</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>S'entraîner</h2>
+      <ul>
+        <li><a href="seance1.html"><small>1</small>Agents et opérations</a></li>
+        <li><a href="seance2.html"><small>2</small>Opérations sur les produits</a></li>
+        <li><a href="seance3.html"><small>3</small>Tableau entrées-sorties</a></li>
+        <li><a href="seance4.html"><small>4</small>Séquence des comptes</a></li>
+        <li><a href="seance5.html"><small>5</small>TEE, agrégats, ratios</a></li>
+        <li><a href="tableaux.html"><small>∞</small>Reconstruire le TES et le TEE</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Cas de synthèse</h2>
+      <ul>
+        <li><a href="cas1.html"><small>A</small>Valdorne</a></li>
+        <li><a href="cas2.html"><small>B</small>Port-Ambre</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Réviser</h2>
+      <ul>
+        <li><a href="cartes.html">Cartes et QCM</a></li>
+        <li><a href="examen.html">Sujet type</a></li>
+        <li><a href="exercices.html">Feuilles d'exercices</a></li>
+        <li><a href="lexique.html">Sigles</a></li>
+      </ul>
+    </section>
+  </div>
 
   <div id="site-foot"></div>
 </div>
