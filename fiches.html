@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiches – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<style>
+.fiche{max-width:820px;padding-top:28px;margin-bottom:28px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.fiche h2{display:flex;align-items:baseline;gap:14px}
+.fiche h2 .num{color:var(--muted);font-weight:400}
+.defs{display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr);gap:0;margin:0}
+.defs dt,.defs dd{padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+.defs dt{padding-right:16px}
+.defs dd{color:#3A4150}
+.forms{list-style:none;margin:0;padding:0}
+.forms li{padding:4px 0}
+.meth p{margin:10px 0 2px}
+.meth ol,.pieges{margin:0;padding-left:20px;color:#3A4150}
+.meth li,.pieges li{margin:3px 0}
+table.fl td{white-space:normal;text-align:left;vertical-align:top}
+table.fl th{text-align:left}
+.go{margin:22px 0 0;font-size:.92rem}
+@media (max-width:640px){.defs{grid-template-columns:1fr}.defs dt{border-bottom:none;padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <h1>Fiches</h1>
+    <p class="lede">Pour chaque séance : les définitions, les formules, les méthodes de résolution et les pièges à éviter.</p>
+  </header>
+  <section class="fiche" id="s1">
+    <h2><span class="num">1</span>Agents et opérations</h2>
+    <h3>Définitions</h3>
+    <dl class="defs"><dt>Comptabilité nationale</dt><dd>Représentation chiffrée, simplifiée et cohérente de l'économie d'un pays, dans un cadre normalisé (SCN des Nations unies, SEC 2010 en Europe). Elle enregistre des flux sur l'année civile, évalués en monnaie.</dd><dt>Résidence</dt><dd>Une unité est résidente si son centre d'intérêt économique est situé sur le territoire économique depuis un an ou plus. La nationalité n'intervient pas.</dd><dt>Territoire économique</dt><dd>Métropole, Monaco, DOM, espace aérien, eaux territoriales, ambassades de France à l'étranger. Il exclut les collectivités d'outre-mer hors de l'Union et les ambassades étrangères en France.</dd><dt>Branche</dt><dd>Regroupement d'unités de production homogènes, qui ne fabriquent qu'un produit. Sert à étudier la production (TES).</dd><dt>Secteur institutionnel</dt><dd>Regroupement d'unités institutionnelles, centres de décision autonomes, selon leur fonction et leur ressource principales. Sert à étudier les revenus et le financement.</dd><dt>Les six secteurs</dt><dd>Ménages (entrepreneurs individuels compris), SNF, SF, APU (APUC, APUL, ASSO), ISBLSM, et le reste du monde pour les non-résidents.</dd><dt>Production marchande</dt><dd>Vendue à un prix qui couvre au moins 50 % des coûts. Une entreprise publique marchande est une SNF, une université publique une APU.</dd><dt>Opérations</dt><dd>Sur les produits (origine et usage des biens et services) ; de répartition, primaire (rémunération des facteurs) ou secondaire (redistribution) ; financières (créances et dettes).</dd><dt>Valeur et volume</dt><dd>En valeur, aux prix courants ; en volume, aux prix d'une année de référence.</dd></dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li>valeur = quantité × prix</li><li>1 + g<sub>valeur</sub> = (1 + g<sub>volume</sub>) × (1 + g<sub>prix</sub>)</li><li>g<sub>valeur</sub> ≈ g<sub>volume</sub> + g<sub>prix</sub></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Classer un agent</p><ol><li>Est-il résident ? Centre d'intérêt et seuil d'un an, sans regarder la nationalité.</li><li>Quelle est sa fonction principale ? Pour une unité publique ou une association, appliquer le critère des 50 %.</li><li>Une entreprise individuelle (artisan, profession libérale, exploitation familiale) va dans les ménages.</li></ol></div>
+    <div class="meth"><p>Classer une opération</p><ol><li>Qu'est-ce qui circule : un produit (OP), un revenu sans contrepartie en produit (OR), une créance ou une dette (OF) ?</li><li>Pour une OR : rémunération d'un facteur (primaire) ou prélèvement et transfert (secondaire) ?</li><li>Retenir la nature principale et négliger le paiement qui l'accompagne.</li></ol></div>
+    <div class="meth"><p>Mesurer l'effet d'un événement</p><ol><li>Une privatisation ne change pas la taille de l'économie nationale.</li><li>Le rachat d'une usine par un investisseur étranger est une OF : le PIB ne change pas, mais les dividendes versés ensuite réduiront le RNB.</li><li>Une nouvelle unité de production résidente accroît le PIB.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Confondre résidence et nationalité, territoire économique et territoire géographique.</li><li>Classer une entreprise publique marchande dans les APU, ou un artisan dans les SNF.</li><li>Confondre branche et secteur.</li><li>Classer un prêt en opération de répartition : seuls les intérêts le sont.</li></ul>
+    <p class="go"><a href="seance1.html">S'entraîner sur la séance 1 →</a></p>
+  </section>
+  <section class="fiche" id="s2">
+    <h2><span class="num">2</span>Opérations sur les produits</h2>
+    <h3>Définitions</h3>
+    <dl class="defs"><dt>Production marchande</dt><dd>Évaluée au prix de base. Producteurs : SNF, SF, ménages (entrepreneurs individuels, logements loués).</dd><dt>Production pour emploi final propre</dt><dd>Utilisée par le producteur lui-même : loyers imputés, autoconsommation, personnel domestique salarié. Évaluée au prix de marché ou au coût.</dd><dt>Production non marchande</dt><dd>Gratuite ou vendue à moins de 50 % des coûts (APU, ISBLSM). Évaluée au coût : CI + rémunérations + CCF.</dd><dt>Prix de base, prix d'acquisition</dt><dd>Le premier est ce que touche le producteur, le second ce que paie l'acheteur, impôts sur les produits et marges compris.</dd><dt>Productions par différence</dt><dd>Banque : SIFIM (intérêts reçus − intérêts versés) + commissions. Assurance : primes − indemnités. Commerce : marge commerciale.</dd><dt>Consommation intermédiaire</dt><dd>Biens et services détruits ou transformés au cours de la production de l'année.</dd><dt>Consommation finale</dt><dd>Satisfaction directe des besoins, par les ménages, les APU et les ISBLSM, jamais par les sociétés.</dd><dt>FBCF</dt><dd>Acquisition d'actifs utilisés plus d'un an : machines, bâtiments, logements des ménages, logiciels, R&D.</dd><dt>Variation de stocks</dt><dd>Stocks de fin moins stocks de début ; elle peut être négative.</dd><dt>Exportations, importations</dt><dd>Le critère est la résidence de l'acheteur ou du vendeur, pas le passage de la frontière.</dd><dt>Consommation effective</dt><dd>Celle des ménages ajoute à leur dépense ce que les APU et les ISBLSM financent pour eux (santé, éducation).</dd></dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li>Prix de base = prix d'acquisition − IP + SP − MC − MT</li><li>P + M + IP − SP = CI + DC + FBCF + VS + OV + X</li><li>PIB + M = DC + FBCF + VS + OV + X</li><li>FBCF − CCF = formation nette de capital fixe</li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Calculer la production d'une économie</p><ol><li>Écarter ce qui n'est pas une production (travail domestique non rémunéré).</li><li>Calculer par différence les productions de la banque, de l'assurance et du commerce.</li><li>Évaluer la production non marchande au coût.</li><li>Ranger chaque poste dans sa catégorie, additionner, calculer les parts.</li></ol></div>
+    <div class="meth"><p>Vérifier un équilibre emplois-ressources</p><ol><li>Additionner les ressources : P + M + IP − SP.</li><li>Additionner les emplois connus.</li><li>La variation de stocks, si elle est inconnue, est la différence.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Prendre les intérêts reçus pour la production bancaire, les primes pour l'assurance, les ventes pour le commerce.</li><li>Compter le travail domestique non rémunéré.</li><li>Classer le logement d'un ménage en consommation, sa voiture en FBCF.</li><li>Oublier que les subventions sur les produits se retranchent des ressources.</li><li>Faire entrer la CCF dans l'équilibre emplois-ressources.</li></ul>
+    <p class="go"><a href="seance2.html">S'entraîner sur la séance 2 →</a></p>
+  </section>
+  <section class="fiche" id="s3">
+    <h2><span class="num">3</span>Le tableau entrées-sorties</h2>
+    <h3>Définitions</h3>
+    <dl class="defs"><dt>TES</dt><dd>Tableau de synthèse qui croise les produits (en ligne) et les branches (en colonne) : ressources, entrées intermédiaires, emplois finals, comptes de production des branches.</dd><dt>Lecture</dt><dd>En ligne, les débouchés d'un produit ; en colonne, les achats d'une branche ; sur la diagonale, les intraconsommations.</dd><dt>Coefficient technique</dt><dd>Ce que la branche j consomme du produit i pour produire 1 um. Il suppose une technique fixe : pas de substitution entre facteurs, pas de progrès technique, rendements constants.</dd><dt>Marges commerciales</dt><dd>Elles s'ajoutent aux ressources des produits commercialisés et se retranchent sur la ligne du commerce : leur total est nul.</dd></dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li>VAB<sub>j</sub> = P<sub>j</sub> − CI<sub>j</sub></li><li>PIB = Σ VAB + IP − SP</li><li>PIB = DC + FBCF + VS + OV + X − M</li><li>a<sub>ij</sub> = CI<sub>ij</sub> / P<sub>j</sub></li><li>Première vague d'un choc : ΔP<sub>i</sub> = a<sub>ij</sub> × ΔP<sub>j</sub></li><li>Taux de valeur ajoutée = VAB<sub>j</sub> / P<sub>j</sub></li><li>Taux d'utilisation intermédiaire = CI<sub>i</sub> / ressources<sub>i</sub></li><li>Taux de couverture = X<sub>i</sub> / M<sub>i</sub></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Construire un TES</p><ol><li>Calculer la production de chaque branche au prix de base (la marge pour le commerce).</li><li>Remplir les entrées intermédiaires à partir des achats de chaque branche.</li><li>Remplir les emplois finals au prix d'acquisition.</li><li>Vérifier chaque ligne : ressources = CI + emplois finals.</li><li>Calculer les VAB par colonne, puis le PIB par deux approches.</li></ol></div>
+    <div class="meth"><p>Reconstituer un TES incomplet</p><ol><li>Remplir d'abord les cases où il ne reste qu'une inconnue, avec les totaux de ligne et de colonne.</li><li>Utiliser CI<sub>j</sub> = P<sub>j</sub> − VAB<sub>j</sub> et l'équilibre de chaque ligne.</li><li>Vérifier le PIB par les deux approches.</li></ol></div>
+    <div class="meth"><p>Mesurer un choc de production</p><ol><li>Diviser chaque colonne des entrées intermédiaires par la production de la branche.</li><li>Première vague : a<sub>ij</sub> × ΔP<sub>j</sub> pour chaque branche i.</li><li>Les vagues suivantes appliquent les coefficients aux hausses précédentes et s'amenuisent.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Confondre ligne (produit) et colonne (branche).</li><li>Additionner les productions au lieu des valeurs ajoutées.</li><li>Compter les marchandises revendues en CI du commerce.</li><li>Oublier les impôts nets sur les produits pour obtenir le PIB.</li><li>Diviser par la production du produit au lieu de celle de la branche.</li></ul>
+    <p class="go"><a href="seance3.html">S'entraîner sur la séance 3 →</a></p>
+  </section>
+  <section class="fiche" id="s4">
+    <h2><span class="num">4</span>La séquence des comptes</h2>
+    <h3>Définitions</h3>
+    <dl class="defs"><dt>Séquence des comptes</dt><dd>Suite de comptes qui décrit, pour chaque secteur, la formation, la répartition et l'utilisation du revenu. Le solde d'un compte est la première ressource du suivant.</dd><dt>Enregistrement</dt><dd>Emplois à gauche, ressources à droite. Une opération de répartition s'inscrit en emploi chez qui verse, en ressource chez qui reçoit.</dd><dt>Rémunération des salariés</dt><dd>Salaires et cotisations sociales. Les cotisations sont ensuite un emploi des ménages, dans leur répartition secondaire.</dd><dt>Revenu mixte</dt><dd>Solde d'exploitation des entrepreneurs individuels : il rémunère leur travail et leur capital.</dd><dt>Impôts</dt><dd>Autres impôts sur la production : compte d'exploitation. TVA : ressource de la répartition primaire des APU, dans aucun compte des producteurs. Impôt sur les sociétés et sur le revenu : répartition secondaire.</dd><dt>Sociétés</dt><dd>Les SNF et les SF n'ont pas de consommation finale : leur RDB est égal à leur épargne brute.</dd></dl>
+    <h3>Les six comptes (PERRUC)</h3>
+    <div class="tw"><table class="t fl"><thead><tr><th>Compte</th><th>Emplois</th><th>Ressources</th><th>Solde</th></tr></thead><tbody><tr><td>Production</td><td>CI</td><td>Production</td><td>VAB</td></tr><tr><td>Exploitation</td><td>Rémunération des salariés ; autres impôts sur la production − subventions</td><td>VAB</td><td>EBE ou RMB</td></tr><tr><td>Répartition primaire</td><td>Revenus de la propriété versés</td><td>EBE ; rémunérations ; impôts sur la production (APU) ; revenus de la propriété reçus</td><td>SBRP</td></tr><tr><td>Répartition secondaire</td><td>Impôts sur le revenu ; cotisations ; prestations versées</td><td>SBRP ; impôts et cotisations (APU) ; prestations (ménages)</td><td>RDB</td></tr><tr><td>Utilisation du revenu</td><td>Consommation finale</td><td>RDB</td><td>EB</td></tr><tr><td>Capital</td><td>FBCF ; variation de stocks ; objets de valeur</td><td>EB ; transferts en capital nets</td><td>CF (+) ou BF (−)</td></tr></tbody></table></div>
+    <h3>Formules</h3>
+    <ul class="forms"><li>VAB = P − CI</li><li>EBE = VAB − RS − (autres impôts sur la production − subventions)</li><li>SBRP = EBE + RS reçue + revenus de la propriété nets</li><li>RDB = SBRP − impôts courants − cotisations + prestations</li><li>EB = RDB − DC</li><li>CF/BF = EB + transferts en capital nets − FBCF − VS</li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Dresser une séquence de comptes</p><ol><li>Classer chaque opération et repérer si elle est un emploi ou une ressource du secteur.</li><li>Évaluer la production au prix de base, ou au coût pour la production non marchande.</li><li>Remplir les comptes dans l'ordre, en reportant chaque solde.</li><li>Vérifier : CF/BF = EB + transferts en capital nets − investissement.</li></ol></div>
+    <div class="meth"><p>Commenter une séquence</p><ol><li>Calculer quelques parts (salaires dans le revenu primaire, impôts dans la VAB, taux d'épargne).</li><li>Comparer revenu primaire et revenu disponible pour mesurer la redistribution.</li><li>Relier les capacités et besoins de financement des secteurs à celui du reste du monde.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Ajouter les cotisations aux salaires une seconde fois chez l'employeur.</li><li>Mettre la TVA ou l'impôt sur les sociétés dans le compte d'exploitation.</li><li>Donner une consommation finale aux SNF.</li><li>Inscrire la capacité de financement en ressource.</li><li>Confondre amortissements ou bénéfice comptable avec des opérations de la séquence.</li></ul>
+    <p class="go"><a href="seance4.html">S'entraîner sur la séance 4 →</a></p>
+  </section>
+  <section class="fiche" id="s5">
+    <h2><span class="num">5</span>TEE, agrégats et ratios</h2>
+    <h3>Définitions</h3>
+    <dl class="defs"><dt>TEE</dt><dd>Tableau qui rassemble les séquences de tous les secteurs et du reste du monde. En colonne, la séquence d'un secteur ; en ligne, une opération, avec autant d'emplois que de ressources.</dd><dt>Colonne biens et services</dt><dd>Elle reporte de l'autre côté la contrepartie des opérations sur les produits : production et importations en emplois ; CI, consommation, FBCF, VS et exportations en ressources. Elle équilibre aussi la ligne des impôts sur les produits.</dd><dt>Reste du monde</dt><dd>Vu de l'extérieur : les exportations sont ses emplois, les importations ses ressources. Son solde est l'opposé de celui de la nation.</dd><dt>PIB</dt><dd>Richesse créée sur le territoire. En volume, il mesure la croissance ; en PPA, il permet de comparer les pays.</dd><dt>RNB</dt><dd>Revenus primaires reçus par les résidents, où qu'ils aient été créés : somme des soldes des revenus primaires.</dd><dt>PPA</dt><dd>Conversion des PIB avec le prix d'un même panier, et non avec le taux de change.</dd></dl>
+    <h3>Les ratios</h3>
+    <div class="tw"><table class="t fl"><thead><tr><th>Ratio</th><th>Formule</th><th>Lecture</th></tr></thead><tbody><tr><td>Taux d'investissement</td><td>FBCF / PIB</td><td>Effort d'accumulation</td></tr><tr><td>Taux de couverture</td><td>X / M</td><td>Excédent si supérieur à 100 %</td></tr><tr><td>Taux de pénétration</td><td>M / (DC + FBCF + VS)</td><td>Part de la demande intérieure servie par l'étranger</td></tr><tr><td>Taux de marge des SNF</td><td>EBE / VAB</td><td>Profit brut après le partage primaire</td></tr><tr><td>Taux d'épargne des SNF</td><td>EB / VAB</td><td>Profit conservé après répartition</td></tr><tr><td>Taux d'autofinancement</td><td>EB / FBCF</td><td>Épargne rapportée à l'investissement</td></tr><tr><td>Taux d'épargne des ménages</td><td>EB / RDB</td><td>PMC + PMS = 1</td></tr><tr><td>Prélèvements obligatoires</td><td>(impôts + cotisations) / PIB</td><td>Poids de la redistribution</td></tr></tbody></table></div>
+    <h3>Formules</h3>
+    <ul class="forms"><li>PIB = Σ VAB + IP − SP</li><li>PIB = DC + FBCF + VS + OV + X − M</li><li>PIB = RS + EBE + RMB + impôts nets sur la production et les produits</li><li>RNB = PIB + revenus primaires reçus du RdM − versés au RdM</li><li>Σ CF/BF des résidents + CF/BF du RdM = 0</li><li>Contribution de Z = ΔZ / PIB<sub>N−1</sub> = g<sub>Z</sub> × Z<sub>N−1</sub> / PIB<sub>N−1</sub></li><li>Taux de marge = 1 − RS / VA − (impôts − subventions) / VA</li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Construire un TEE</p><ol><li>Reporter la séquence de chaque secteur dans sa colonne, emplois à gauche, ressources à droite.</li><li>Inscrire la contrepartie de chaque opération sur produits dans la colonne biens et services.</li><li>Inscrire la TVA en emploi des biens et services et en ressource des APU.</li><li>Pour le reste du monde : exportations en emplois, importations en ressources, revenus de son point de vue.</li><li>Calculer les soldes, vérifier que chaque ligne est équilibrée et que la ligne des CF/BF est nulle.</li></ol></div>
+    <div class="meth"><p>Calculer le PIB de trois manières</p><ol><li>Production : somme des VAB + impôts nets sur les produits.</li><li>Emplois finals : lire la colonne biens et services.</li><li>Revenus : rémunérations, EBE et revenus mixtes, impôts nets sur la production et les produits.</li></ol></div>
+    <div class="meth"><p>Calculer des contributions à la croissance</p><ol><li>Vérifier PIB = DC + FBC + X − M pour chaque année.</li><li>Diviser la variation de chaque composante par le PIB de l'année précédente.</li><li>Affecter un signe négatif aux importations, et vérifier que la somme redonne la croissance.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Oublier la colonne biens et services, ou y inscrire les opérations du mauvais côté.</li><li>Donner au reste du monde le même signe que la nation.</li><li>Confondre PIB (territoire) et RNB (résidents).</li><li>Confondre taux de marge (EBE / VAB) et taux d'épargne des SNF (EB / VAB).</li><li>Oublier le signe négatif de la contribution des importations.</li></ul>
+    <p class="go"><a href="seance5.html">S'entraîner sur la séance 5 →</a></p>
+  </section>
+  <div id="site-foot"></div>
+</div>
+</body>
+</html>

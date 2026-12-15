@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cas de synthèse : Port-Ambre – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="exercices.js"></script>
+<script src="eco.js"></script>
+<script src="cas.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <h1>Port-Ambre</h1>
+    <p class="lede">Une île de pêcheurs, une conserverie qui construit aussi des bateaux, et des habitants qui travaillent sur le continent. Même démarche que Valdorne, avec de nouvelles difficultés : un déstockage et des revenus venus de l'étranger.</p>
+  </header>
+
+  <section class="etape">
+    <h2><span class="k">L'énoncé</span>L'économie de Port-Ambre</h2>
+    <div class="recit"><p>Port-Ambre est une île dont la monnaie est l'écu. Des pêcheurs, chacun patron de son bateau, vendent leur poisson à la Société ambrine, qui le met en conserve et possède aussi un chantier naval. La collectivité de l'île gère l'hôpital et le port. Une partie des habitants traverse chaque jour le détroit pour travailler sur le continent.</p>
+<p>Pour simplifier, on ne tient pas compte de la banque ni des associations, et toute la TVA porte sur la consommation des ménages, au taux de 20 %.</p></div>
+    <h3>Les opérations de l'année (en millions d'écus)</h3>
+    <ul class="ops"><li>Les pêcheurs vendent du poisson pour 30 aux ménages de l'île (TVA de 20 % en plus), pour 110 à la Société ambrine et pour 40 aux mareyeurs du continent.</li><li>Ils achètent à la Société ambrine pour 20 de filets et d'entretien, consommés dans l'année, et pour 35 de bateaux neufs construits par son chantier. Ils paient 5 de taxe d'amarrage, un impôt sur la production.</li><li>La Société ambrine, dont tous les actionnaires vivent sur l'île, met le poisson en conserve et construit des bateaux. Elle importe pour 30 de fer-blanc et d'énergie.</li><li>Elle vend pour 130 de conserves aux ménages (TVA en plus), pour 10 à la cantine de l'hôpital public, et pour 100 sur le continent. Elle vend plus de conserves qu'elle n'en produit : ses stocks baissent de 5.</li><li>Son chantier construit pour 10 un quai qu'elle garde pour elle-même, et elle importe pour 25 de machines. Elle verse 90 de rémunérations, cotisations comprises, 10 d'impôts sur la production, 10 d'intérêts et 15 de dividendes aux habitants, et 10 d'impôt sur les sociétés.</li><li>La collectivité rémunère ses agents 55, cotisations comprises, et achète les repas de l'hôpital. Ses services sont gratuits. Elle verse 60 de prestations sociales.</li><li>Des habitants qui travaillent sur le continent reçoivent 25 de salaires. Les ménages importent pour 100 de biens de consommation (TVA en plus), paient 10 d'impôt sur le revenu et 35 de cotisations sociales.</li></ul>
+  </section>
+
+  <section class="etape"><h2><span class="k">Étape 1 · séance 1</span>Les agents et leurs opérations</h2>
+    <p class="intro">Range chaque agent de Port-Ambre dans son secteur, puis classe ses opérations.</p>
+    <div id="tri-agents"></div><div style="height:16px"></div><div id="tri-ops"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 2 · séance 2</span>Productions et ressources</h2><div id="prod"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 3 · séance 3</span>Le tableau entrées-sorties</h2>
+    <p class="intro">Les cases à remplir sont celles qui contiennent un montant.</p><div id="tes"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 4 · séance 4</span>Les séquences de comptes</h2>
+    <p class="intro">Les six soldes de chaque secteur résident.</p><div id="soldes"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 5 · séance 5</span>Le tableau économique d'ensemble</h2>
+    <div class="seg" role="group" aria-label="Niveau" id="teeniv"><button data-v="guide" aria-pressed="true">Opérations données</button><button data-v="seul" aria-pressed="false">Tout remplir</button></div>
+    <div id="tee"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 6</span>Agrégats et ratios</h2><div id="agr"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 7</span>Commenter</h2><div id="com"></div></section>
+
+  <div id="site-foot"></div>
+</div>
+<script>
+Cas({
+  t: { pays: 'Port-Ambre', u: 'M écus', A: 'pêche', pa: 'produits de la pêche', pi: 'produits industriels' },
+  p: { aM: 30, aI: 110, aX: 40, iA: 20, iH: 35, tA: 5, mI: 30, iM: 130, iG: 10, iX: 100, iS: -5, iF: 10, mF: 25, wS: 90, tS: 10, int: 10, dM: 15, IS: 10, wG: 55, cs: 35, IR: 10, ps: 60, mM: 100, rsX: 25 },
+  agents: [
+    ['Un pêcheur, patron de son bateau', 0, 'Entrepreneur individuel : ménages.'],
+    ['La Société ambrine', 1, 'Société qui produit des conserves et des bateaux.'],
+    ['Un mareyeur du continent qui achète du poisson', 5, 'Non-résident : ses achats sont des exportations de l\'île.'],
+    ['L\'hôpital public de l\'île', 3, 'Service non marchand.'],
+    ['Une habitante de l\'île qui travaille chaque jour sur le continent', 0, 'Elle réside sur l\'île : elle fait partie des ménages résidents.'],
+    ['Un touriste du continent en vacances une semaine', 5, 'Séjour de moins d\'un an : non-résident.'],
+    ['La société de sauvetage en mer, association financée par des dons', 4, 'Institution sans but lucratif au service des ménages.'],
+    ['La caisse d\'assurance maladie de l\'île', 3, 'Administration de sécurité sociale.']],
+  operations: [
+    ['L\'achat de filets par un pêcheur', 0, 'Consommation intermédiaire de la branche pêche.'],
+    ['Les salaires reçus du continent', 1, 'Rémunération du travail, versée par le reste du monde.'],
+    ['La taxe d\'amarrage', 1, 'Impôt sur la production.'],
+    ['L\'achat d\'un bateau neuf par un pêcheur', 0, 'FBCF d\'un entrepreneur individuel.'],
+    ['Les prestations sociales', 2, 'Transfert de redistribution.'],
+    ['Les cotisations sociales payées par les ménages', 2, 'Prélèvement de répartition secondaire.'],
+    ['Un pêcheur emprunte pour payer son bateau', 3, 'Création d\'une dette.'],
+    ['Les dividendes de la Société ambrine', 1, 'Revenu de la propriété.'],
+    ['Les conserves vendues sur le continent', 0, 'Exportation.']],
+  commentaires: [
+    ['Pourquoi le RNB de Port-Ambre dépasse-t-il son PIB ? (3 lignes)', e => `Les habitants reçoivent ${e.p.rsX} de salaires du continent : ce revenu primaire est créé hors du territoire, il n'entre pas dans le PIB (${fr(e.PIB)}) mais dans le RNB (${fr(e.RNB)}).`],
+    ['L\'île importe plus de biens et services qu\'elle n\'en exporte. Comment peut-elle pourtant prêter au reste du monde ? (5 lignes)', e => `Le solde des échanges de biens et services est déficitaire (${e.X} d'exportations contre ${e.M} d'importations), mais les salaires reçus du continent (${e.p.rsX}) font plus que le compenser. La nation dégage une capacité de financement de ${fr(-e.r.CF)}, portée par les ménages (${fr(e.m.CF)}), alors que la collectivité (${fr(e.g.CF)}) et la Société ambrine (${fr(e.s.CF)}) ont un besoin de financement.`],
+    ['Quel est l\'effet du déstockage de la Société ambrine sur sa production et sur le PIB ? (4 lignes)', e => `Elle vend des conserves produites l'année précédente : sa production de l'année est inférieure de 5 à ses ventes. Dans l'approche par les emplois, la variation de stocks négative se retranche : ces ventes ne correspondent à aucune richesse créée dans l'année.`]]
+});
+</script>
+</body>
+</html>

@@ -13,17 +13,9 @@
 <div class="wrap">
   <div id="site-nav"></div>
   <header class="top">
-    <div>
-      <h1>TEE, agrégats et ratios</h1>
-      <p class="lede">Le tableau qui réunit tous les comptes, les agrégats qu'on en tire et les ratios pour les analyser.</p>
-    </div>
+    <h1>TEE, agrégats et ratios</h1>
+    <p class="lede">Le tableau qui réunit tous les comptes, les agrégats qu'on en tire et les ratios pour les analyser. <a href='fiches.html#s5'>Fiche de la séance</a>.</p>
   </header>
-  <details class="fiche" open><summary>Fiche de la séance <small>notions, formules, pièges, méthodes</small></summary>
-    <div class="fiche-grid"><div class="fbox"><div class="ft">Notions</div><div class="fc"><ul><li>Le <b>TEE</b> rassemble les séquences de tous les secteurs et du reste du monde. En colonne, la séquence d'un secteur ; en ligne, une opération, avec autant d'emplois que de ressources.</li><li>La colonne biens et services reporte de l'autre côté la contrepartie des opérations sur les produits, et équilibre la ligne des impôts sur les produits.</li><li>Le <b>PIB</b> mesure la richesse créée sur le territoire ; le <b>RNB</b> les revenus primaires reçus par les résidents, où qu'ils aient été créés.</li><li>Les <b>parités de pouvoir d'achat</b> convertissent les PIB avec le prix d'un même panier, et non avec le taux de change.</li><li>La somme des capacités et besoins de financement des résidents et du reste du monde est nulle.</li></ul></div></div><div class="fbox form"><div class="ft">Formules</div><div class="fc"><p class="eq">PIB = Σ VAB + IP − SP</p><p class="eq">PIB = DC + FBCF + VS + OV + X − M</p><p class="eq">PIB = RS + EBE + RMB + impôts nets sur la production et les importations</p><p class="eq">RNB = PIB + revenus primaires reçus du RdM − versés au RdM</p><p class="eq">contribution de Z = ΔZ / PIB<sub>N−1</sub> = g<sub>Z</sub> × Z<sub>N−1</sub> / PIB<sub>N−1</sub></p></div></div><div class="fbox warn"><div class="ft">Pièges à éviter</div><div class="fc"><ul><li>Oublier la colonne biens et services, ou y inscrire les opérations du mauvais côté.</li><li>Donner au reste du monde le même signe de capacité de financement que la nation.</li><li>Confondre PIB (territoire) et RNB (résidents).</li><li>Confondre taux de marge (EBE / VAB) et taux d'épargne des SNF (EB / VAB).</li><li>Oublier le signe négatif de la contribution des importations.</li></ul></div></div></div>
-    <div class="methode"><p>Méthode · calculer des contributions à la croissance</p><ol><li>Vérifier PIB = DC + FBC + X − M pour chaque année.</li><li>Diviser la variation de chaque composante par le PIB de l'année précédente.</li><li>Affecter un signe négatif aux importations.</li><li>Vérifier que la somme des contributions redonne le taux de croissance.</li></ol></div><div class="methode"><p>Méthode · analyser des ratios</p><ol><li>Écrire la formule et calculer à deux décimales.</li><li>Comparer avec la période précédente : ruptures et éléments stables.</li><li>Relier les ratios entre eux (PMC + PMS = 1 ; autofinancement = épargne / investissement).</li><li>Expliquer par le contexte et dire ce qui manque (volume, prix, population).</li></ol></div>
-  </details>
-  <section class="block"><h2>Les ratios à connaître</h2><p class="intro">Choisis un secteur.</p>
-  <div class="seg" role="group" aria-label="Secteur" id="rseg"></div><div class="tw"><table class="t" id="rtab"></table></div></section>
   <section class="block"><h2>PIB ou RNB ?</h2><p class="intro">Quel agrégat change ? Pense au territoire pour le PIB, aux résidents pour le RNB.</p><div id="tri-pib"></div></section>
   <section class="block"><h2>Contributions à la croissance (parts)</h2><p class="intro">Le format de la question de cours de l'examen.</p><div id="ex-contrib"></div></section>
   <section class="block"><h2>Contributions à la croissance (niveaux)</h2><p class="intro">À partir des emplois finals en volume.</p><div id="ex-croiss"></div></section>
@@ -33,17 +25,6 @@
   <div id="site-foot"></div>
 </div>
 <script>
-const R = {
- 'Économie': [['Taux de marge', 'EBE / PIB'], ['Taux d\'investissement', 'FBCF / PIB'], ['Taux d\'exportation', 'X / PIB'], ['Taux de couverture', 'X / M'], ['Taux de pénétration', 'M / (DC + FBCF + VS)']],
- 'SNF': [['Taux de valeur ajoutée', 'VAB / production'], ['Taux de marge', 'EBE / VAB'], ['Taux d\'épargne', 'EB / VAB'], ['Taux d\'investissement', 'FBCF / VAB'], ['Taux d\'autofinancement', 'EB / FBCF']],
- 'Ménages': [['Propension moyenne à consommer', 'DC / RDB'], ['Taux d\'épargne', 'EB / RDB'], ['Taux d\'épargne non financière', 'FBC / RDB'], ['Taux d\'épargne financière', 'CF / RDB']],
- 'APU': [['Part dans la VAB', 'VAB APU / VAB'], ['Taux de prélèvements obligatoires', '(impôts + cotisations) / PIB'], ['Taux de pression fiscale', 'impôts / PIB'], ['Ratio de déficit ; de dette', 'déficit / PIB ; dette / PIB']] };
-const ks = Object.keys(R);
-$('#rseg').innerHTML = ks.map((k, i) => `<button data-k="${k}" aria-pressed="${i === 0}">${k}</button>`).join('');
-const showR = k => { $('#rtab').innerHTML = '<thead><tr><th>Ratio</th><th>Formule</th></tr></thead><tbody>' + R[k].map(r => `<tr><td>${r[0]}</td><td class="v">${r[1]}</td></tr>`).join('') + '</tbody>'; document.querySelectorAll('#rseg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); };
-$('#rseg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showR(b.dataset.k); });
-showR(ks[0]);
-
 Tri('#tri-pib', [
  ['Une société française reçoit des dividendes de sa filiale américaine', 1, 'Revenu primaire reçu du reste du monde : il entre dans le RNB, pas dans le PIB.'],
  ['L\'État verse des intérêts à des détenteurs étrangers de sa dette', 1, 'Revenu primaire versé au reste du monde : le RNB baisse, le PIB ne change pas.'],
@@ -54,10 +35,10 @@ Tri('#tri-pib', [
  ['La filiale française d\'un groupe étranger produit davantage et verse tout le surplus de profit à sa maison mère', 2, 'La production a lieu sur le territoire (PIB) mais le revenu part au reste du monde : le RNB ne bouge pas.'],
  ['Un ménage achète des actions', 3, 'Placement financier.']
 ], ['PIB et RNB', 'RNB seulement', 'PIB seulement', 'Ni l\'un ni l\'autre'], { titre: 'PIB ou RNB', n: 8 });
-Exercice('#ex-contrib', GEN.contrib.gen, { bare: true, titre: GEN.contrib.titre });
-Exercice('#ex-croiss', GEN.croissance.gen, { bare: true, titre: GEN.croissance.titre });
-Exercice('#ex-pibrnb', GEN.pibrnb.gen, { bare: true, titre: GEN.pibrnb.titre });
-Exercice('#ex-ratios', GEN.ratios.gen, { bare: true, titre: GEN.ratios.titre });
+Exercice('#ex-contrib', GEN.contrib.gen, { bare: true });
+Exercice('#ex-croiss', GEN.croissance.gen, { bare: true });
+Exercice('#ex-pibrnb', GEN.pibrnb.gen, { bare: true });
+Exercice('#ex-ratios', GEN.ratios.gen, { bare: true });
 </script>
 </body>
 </html>

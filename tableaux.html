@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TES et TEE – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="eco.js"></script>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px}
+.bar .seg{margin:0}
+.bar .btn{margin-left:auto}
+.pays{font-family:var(--serif);font-size:1.25rem;margin:0 0 8px}
+#zone .grille{margin-top:22px}
+.aide{max-width:80ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <h1>Reconstruire le TES et le TEE</h1>
+    <p class="lede">Une économie fictive est tirée au hasard. À partir de la liste de ses opérations, remplis le tableau demandé, puis vérifie case par case. Tire une nouvelle économie autant de fois que nécessaire.</p>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Tableau" id="tab">
+      <button data-v="tes" aria-pressed="true">TES</button>
+      <button data-v="soldes" aria-pressed="false">Séquences</button>
+      <button data-v="tee" aria-pressed="false">TEE</button>
+    </div>
+    <div class="seg" role="group" aria-label="Niveau" id="niv">
+      <button data-v="guide" aria-pressed="true">Guidé</button>
+      <button data-v="seul" aria-pressed="false">Sans filet</button>
+    </div>
+    <button class="btn ghost" id="neuf">Nouvelle économie</button>
+  </div>
+
+  <section class="block">
+    <p class="pays" id="pays"></p>
+    <div id="ops"></div>
+    <p class="note aide" id="aide"></p>
+    <div id="zone"></div>
+  </section>
+
+  <div id="site-foot"></div>
+</div>
+<script>
+let E, vue = 'tes', niv = 'guide';
+const AIDE = {
+  tes: { guide: 'Les cases à remplir sont celles qui contiennent un montant. Les totaux comptent aussi.', seul: 'Toutes les cases sont à remplir : laisse vide une case qui vaut zéro.' },
+  soldes: { guide: 'Calcule les six soldes de chaque secteur. Rappel : la TVA n\'entre dans aucun compte des producteurs.', seul: 'Calcule les six soldes de chaque secteur.' },
+  tee: { guide: 'Les opérations sont données : calcule les soldes, y compris ceux du reste du monde, et les totaux.', seul: 'Remplis tout le TEE à partir de la liste des opérations : chaque case qui contient un montant est à remplir.' } };
+function dessiner() {
+  const z = $('#zone'), n = z.cloneNode(false); z.replaceWith(n);
+  $('#aide').textContent = AIDE[vue][niv];
+  if (vue === 'tes') Grille(n, tesTables(E), { toutes: niv === 'seul' });
+  if (vue === 'soldes') Grille(n, [soldesTable(E)]);
+  if (vue === 'tee') Grille(n, [teeTable(E)], { donne: niv === 'guide' ? (ti, ri, j, r) => r.t === 'op' && j !== 5 && j !== 12 : null });
+}
+function nouvelle() {
+  E = tirerEconomie();
+  $('#pays').textContent = `L'économie ${deP(E.t.pays)}, en unités monétaires (um)`;
+  $('#ops').innerHTML = enonceEco(E);
+  dessiner();
+}
+function seg(id, f) {
+  $(id).addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); f(b.dataset.v); dessiner();
+  });
+}
+seg('#tab', v => { vue = v; $('#niv').hidden = v === 'soldes'; });
+seg('#niv', v => niv = v);
+$('#neuf').addEventListener('click', nouvelle);
+nouvelle();
+</script>
+</body>
+</html>

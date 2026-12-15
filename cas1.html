@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cas de synthèse : Valdorne – Réviser la comptabilité nationale</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="exercices.js"></script>
+<script src="eco.js"></script>
+<script src="cas.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <h1>Valdorne</h1>
+    <p class="lede">Une république de montagne qui vit de son lait et de son fromage. Le cas reprend tout le programme : du classement des agents au TEE et aux ratios.</p>
+  </header>
+
+  <section class="etape">
+    <h2><span class="k">L'énoncé</span>L'économie de Valdorne</h2>
+    <div class="recit"><p>Valdorne est une petite république de montagne dont la monnaie est le florin. Son économie repose sur le lait : des éleveurs installés à leur compte le vendent à une fromagerie industrielle, qui en tire un fromage réputé, vendu dans le pays et exporté. L'État gère les écoles et le dispensaire. Le pays importe son énergie, ses machines et une partie de ses biens de consommation.</p>
+<p>Pour simplifier, on ne tient pas compte de la banque ni des associations du pays, et toute la TVA porte sur la consommation des ménages, au taux de 20 %.</p></div>
+    <h3>Les opérations de l'année (en millions de florins)</h3>
+    <ul class="ops"><li>Les éleveurs produisent du lait. Ils en vendent pour 40 directement aux ménages, qui paient en plus 20 % de TVA, pour 150 à la Fromagerie de Valdorne et pour 20 à une laiterie du pays voisin.</li><li>Les éleveurs rachètent à la fromagerie pour 15 de petit-lait, qui nourrit leurs bêtes pendant l'année. Ils importent pour 25 de tracteurs et paient 5 d'impôt foncier sur leurs pâturages.</li><li>La Fromagerie de Valdorne, société anonyme dont 60 % du capital appartient à des ménages du pays et 40 % à un groupe étranger, transforme le lait en fromage. Elle importe pour 20 d'énergie.</li><li>Elle vend pour 160 de fromage aux ménages (TVA en plus), pour 15 aux cantines des écoles publiques, et en exporte pour 120. Des fromages d'une valeur de 10 restent en cave à la fin de l'année pour s'affiner.</li><li>Elle importe pour 30 de machines. Elle verse 85 de rémunérations à ses salariés, cotisations sociales comprises, et 10 d'impôts sur la production. Elle verse 5 d'intérêts aux ménages qui détiennent ses obligations, 25 de dividendes (10 aux actionnaires résidents, 15 au groupe étranger) et 5 d'impôt sur les sociétés.</li><li>L'État de Valdorne rémunère ses agents 60, cotisations comprises, et achète le fromage des cantines. Ses services sont gratuits. Il verse 15 d'allocations aux ménages.</li><li>Les ménages importent pour 30 de biens de consommation (TVA en plus). Ils paient 15 d'impôt sur le revenu et 35 de cotisations sociales.</li></ul>
+  </section>
+
+  <section class="etape"><h2><span class="k">Étape 1 · séance 1</span>Les agents et leurs opérations</h2>
+    <p class="intro">Range chaque agent de Valdorne dans son secteur, puis classe ses opérations.</p>
+    <div id="tri-agents"></div><div style="height:16px"></div><div id="tri-ops"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 2 · séance 2</span>Productions et ressources</h2><div id="prod"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 3 · séance 3</span>Le tableau entrées-sorties</h2>
+    <p class="intro">Les cases à remplir sont celles qui contiennent un montant.</p><div id="tes"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 4 · séance 4</span>Les séquences de comptes</h2>
+    <p class="intro">Les six soldes de chaque secteur résident.</p><div id="soldes"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 5 · séance 5</span>Le tableau économique d'ensemble</h2>
+    <div class="seg" role="group" aria-label="Niveau" id="teeniv"><button data-v="guide" aria-pressed="true">Opérations données</button><button data-v="seul" aria-pressed="false">Tout remplir</button></div>
+    <div id="tee"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 6</span>Agrégats et ratios</h2><div id="agr"></div></section>
+
+  <section class="etape"><h2><span class="k">Étape 7</span>Commenter</h2><div id="com"></div></section>
+
+  <div id="site-foot"></div>
+</div>
+<script>
+Cas({
+  t: { pays: 'Valdorne', u: 'M Fl', A: 'élevage', pa: 'lait', pi: 'produits industriels' },
+  p: { aM: 40, aI: 150, aX: 20, iA: 15, mH: 25, tA: 5, mI: 20, iM: 160, iG: 15, iX: 120, iS: 10, mF: 30, wS: 85, tS: 10, int: 5, dM: 10, dX: 15, IS: 5, wG: 60, cs: 35, IR: 15, ps: 15, mM: 30 },
+  agents: [
+    ['Un éleveur installé à son compte', 0, 'Entrepreneur individuel : il fait partie des ménages.'],
+    ['La Fromagerie de Valdorne', 1, 'Société qui produit des biens marchands.'],
+    ['Le groupe étranger actionnaire de la fromagerie', 5, 'Il n\'a pas son centre d\'intérêt à Valdorne.'],
+    ['L\'école publique de la capitale', 3, 'Service non marchand financé par l\'impôt.'],
+    ['La laiterie du pays voisin qui achète du lait', 5, 'Non-résidente : ses achats sont des exportations de Valdorne.'],
+    ['La caisse de retraite des agents de l\'État', 3, 'Administration de sécurité sociale.'],
+    ['La banque mutuelle de Valdorne', 2, 'Intermédiaire financier. Le cas la laisse de côté.'],
+    ['L\'association des amis du fromage, financée par ses membres', 4, 'Institution sans but lucratif au service des ménages.'],
+    ['Un fromager de nationalité étrangère installé à Valdorne depuis cinq ans', 0, 'Il est résident : la nationalité ne compte pas.']],
+  operations: [
+    ['La vente de lait à la fromagerie', 0, 'Un produit circule : c\'est une consommation intermédiaire de la fromagerie.'],
+    ['Les rémunérations versées par la fromagerie', 1, 'Rémunération du travail.'],
+    ['La TVA payée sur le fromage', 1, 'Impôt sur les produits : répartition primaire, ressource de l\'État.'],
+    ['L\'impôt foncier des éleveurs', 1, 'Autre impôt sur la production.'],
+    ['Les dividendes versés au groupe étranger', 1, 'Revenu de la propriété.'],
+    ['Les allocations versées par l\'État', 2, 'Transfert de redistribution.'],
+    ['L\'impôt sur les sociétés', 2, 'Impôt sur le revenu.'],
+    ['L\'achat d\'obligations de la fromagerie par un ménage', 3, 'Acquisition d\'un titre de créance.'],
+    ['Les fromages laissés en cave', 0, 'Variation de stocks.'],
+    ['Les tracteurs importés', 0, 'Importation, puis FBCF des éleveurs.']],
+  commentaires: [
+    ['Compare le PIB et le RNB de Valdorne. D\'où vient l\'écart ? (3 lignes)', e => `Le RNB (${fr(e.RNB)}) est inférieur au PIB (${fr(e.PIB)}) de ${fr(e.PIB - e.RNB)} : ce sont les dividendes versés au groupe étranger. La richesse est créée sur le territoire, mais une partie du revenu qu'elle procure revient à un non-résident.`],
+    ['Quels secteurs financent l\'économie ? Commente le solde du reste du monde. (5 lignes)', e => `Les ménages (${fr(e.m.CF)}) et l'État (${fr(e.g.CF)}) dégagent une capacité de financement ; la fromagerie a un besoin de ${fr(-e.s.CF)}, car son épargne ne couvre que ${fr(pct(e.s.EB, e.FBCFs), 1)} % de son investissement, stocks non compris. La nation prête ${fr(-e.r.CF)} au reste du monde, qui a un besoin de même montant : Valdorne exporte plus qu'elle n'importe (${e.X} contre ${e.M}), et cet excédent dépasse les dividendes versés à l'étranger.`],
+    ['Que mesure le taux de marge de la fromagerie, et que ne dit-il pas ? (4 lignes)', e => `EBE / VAB = ${fr(pct(e.s.EBE, e.s.VAB), 1)} % : la part de la valeur ajoutée qui reste à la fromagerie après avoir payé ses salariés et les impôts sur la production. Il ne dit pas ce qui revient aux actionnaires : l'EBE doit encore payer les intérêts, les dividendes, l'impôt sur les sociétés, et financer l'investissement.`]]
+});
+</script>
+</body>
+</html>

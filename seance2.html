@@ -13,15 +13,9 @@
 <div class="wrap">
   <div id="site-nav"></div>
   <header class="top">
-    <div>
-      <h1>Opérations sur les produits</h1>
-      <p class="lede">D'où viennent les biens et services et à quoi ils servent. Tout se résume dans une égalité : les ressources sont égales aux emplois.</p>
-    </div>
+    <h1>Opérations sur les produits</h1>
+    <p class="lede">D'où viennent les biens et services et à quoi ils servent. Tout se résume dans une égalité : les ressources sont égales aux emplois. <a href='fiches.html#s2'>Fiche de la séance</a>.</p>
   </header>
-  <details class="fiche" open><summary>Fiche de la séance <small>notions, formules, pièges, méthodes</small></summary>
-    <div class="fiche-grid"><div class="fbox"><div class="ft">Notions</div><div class="fc"><ul><li>Trois formes de production : <b>marchande</b> (au prix de base), <b>pour emploi final propre</b> (loyers imputés, autoconsommation), <b>non marchande</b> (au coût : CI + rémunérations + CCF).</li><li>Le <b>prix de base</b> est ce que touche le producteur ; le <b>prix d'acquisition</b> ce que paie l'acheteur, impôts et marges compris.</li><li>Productions mesurées par différence : banques (SIFIM + commissions), assurance (primes − indemnités), commerce (marge).</li><li>Emplois : consommation intermédiaire, consommation finale (ménages, APU, ISBLSM), FBCF (actifs utilisés plus d'un an), variation de stocks, objets de valeur, exportations.</li><li>La <b>consommation effective</b> des ménages ajoute ce que les APU et les ISBLSM financent pour eux (santé, éducation).</li></ul></div></div><div class="fbox form"><div class="ft">Formules</div><div class="fc"><p class="eq">Prix de base = prix d'acquisition − IP + SP − MC − MT</p><p class="eq">P + M + IP − SP = CI + DC + FBCF + VS + OV + X</p><p class="eq">PIB + M = DC + FBCF + VS + OV + X</p><p class="eq">FBCF − CCF = formation nette de capital fixe</p></div></div><div class="fbox warn"><div class="ft">Pièges à éviter</div><div class="fc"><ul><li>Prendre les intérêts reçus pour la production bancaire, les primes pour celle de l'assurance, les ventes pour celle du commerce.</li><li>Compter le travail domestique non rémunéré comme une production.</li><li>Classer un logement acheté par un ménage en consommation (FBCF) ou sa voiture en FBCF (consommation).</li><li>Oublier que les subventions sur les produits se retranchent des ressources.</li><li>Donner une consommation finale aux SNF.</li></ul></div></div></div>
-    <div class="methode"><p>Méthode · vérifier un équilibre emplois-ressources</p><ol><li>Additionner les ressources au prix d'acquisition : P + M + IP − SP.</li><li>Additionner les emplois connus.</li><li>La variation de stocks, si elle est inconnue, est la différence : elle peut être négative.</li></ol></div>
-  </details>
   <section class="block"><h2>À quoi sert ce produit ?</h2><p class="intro">Classe chaque achat selon son emploi. Dix situations tirées au hasard.</p><div id="tri-emplois"></div></section>
   <section class="block"><h2>Mesurer la production</h2><p class="intro">Banque, assurance, commerce, hôpital : chacun se mesure à sa façon.</p><div id="ex-prod"></div></section>
   <section class="block"><h2>Du prix d'acquisition au prix de base</h2><p class="intro">Ce que paie le ménage et ce que touche le producteur.</p><div id="ex-pb"></div></section>
@@ -48,9 +42,9 @@ Tri('#tri-emplois', [
  ['Une entreprise achète des fournitures de bureau', 0, 'Consommées dans l\'année.'],
  ['Une entreprise de BTP achète une grue', 2, 'Bien d\'équipement durable.']
 ], ['Consommation intermédiaire', 'Consommation finale', 'FBCF', 'Variation de stocks', 'Exportation'], { titre: 'Emplois', n: 10 });
-Exercice('#ex-prod', GEN.production.gen, { bare: true, titre: GEN.production.titre });
-Exercice('#ex-pb', GEN.prixbase.gen, { bare: true, titre: GEN.prixbase.titre });
-Exercice('#ex-ere', GEN.ere.gen, { bare: true, titre: GEN.ere.titre });
+Exercice('#ex-prod', GEN.production.gen, { bare: true });
+Exercice('#ex-pb', GEN.prixbase.gen, { bare: true });
+Exercice('#ex-ere', GEN.ere.gen, { bare: true });
 </script>
 </body>
 </html>

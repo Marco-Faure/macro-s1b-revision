@@ -6,46 +6,40 @@ const SITE = {
   titre: 'Réviser la comptabilité nationale',
   sous: 'Macroéconomie S1B',
   auteur: "© 2026 Marc-Antoine Faure Colonna d'Istria",
+  groupes: [
+    { titre: 'Fiches', pages: [['fiches.html#s1', 'Séance 1'], ['fiches.html#s2', 'Séance 2'], ['fiches.html#s3', 'Séance 3'], ['fiches.html#s4', 'Séance 4'], ['fiches.html#s5', 'Séance 5']] },
+    { titre: "S'entraîner", pages: [['seance1.html', 'Séance 1'], ['seance2.html', 'Séance 2'], ['seance3.html', 'Séance 3'], ['seance4.html', 'Séance 4'], ['seance5.html', 'Séance 5'], ['tableaux.html', 'TES et TEE']] },
+    { titre: 'Cas de synthèse', pages: [['cas1.html', 'Valdorne'], ['cas2.html', 'Port-Ambre']] },
+    { titre: 'Réviser', pages: [['cartes.html', 'Cartes et QCM'], ['examen.html', 'Sujet type'], ['exercices.html', "Feuilles d'exercices"], ['lexique.html', 'Sigles']] } ],
   seances: [
-    // [fichier, numéro, titre, durée en minutes]
-    ['seance1.html', 1, 'Agents et opérations', 20],
-    ['seance2.html', 2, 'Opérations sur les produits', 25],
-    ['seance3.html', 3, 'Le tableau entrées-sorties', 30],
-    ['seance4.html', 4, 'La séquence des comptes', 30],
-    ['seance5.html', 5, 'TEE, agrégats et ratios', 30] ],
-  reviser: [
-    ['cartes.html', 'Cartes et QCM'],
-    ['exercices.html', "Générateur d'exercices"],
-    ['examen.html', 'Sujet type'],
-    ['lexique.html', 'Sigles'] ]
+    // [fichier, numéro, titre]
+    ['seance1.html', 1, 'Agents et opérations'],
+    ['seance2.html', 2, 'Opérations sur les produits'],
+    ['seance3.html', 3, 'Le tableau entrées-sorties'],
+    ['seance4.html', 4, 'La séquence des comptes'],
+    ['seance5.html', 5, 'TEE, agrégats et ratios'] ]
 };
 
 /* ---------- Menu et navigation ---------- */
 const PAGE = (location.pathname.split('/').pop() || 'index.html');
 function siteNav() {
-  const S = SITE.seances, R = SITE.reviser;
-  const inS = S.some(p => p[0] === PAGE), inR = R.some(p => p[0] === PAGE);
-  const chs = `<a href="seance1.html"${inS ? ' aria-current="true"' : ''}>Séances</a><a href="cartes.html"${inR ? ' aria-current="true"' : ''}>Réviser</a>`;
-  let h = `<nav class="site" aria-label="Site"><a class="home" href="index.html"><b>${SITE.titre}</b><span>${SITE.sous}</span></a><div class="chs">${chs}</div></nav>`;
-  if (inS) h += '<nav class="subnav" aria-label="Séances"><span class="chl">Séances</span>' + S.map(p => `<a href="${p[0]}"${p[0] === PAGE ? ' aria-current="page"' : ''}>${p[1]}. ${p[2]}</a>`).join('') + '</nav>';
-  else if (inR) h += '<nav class="subnav" aria-label="Réviser"><span class="chl">Réviser</span>' + R.map(p => `<a href="${p[0]}"${p[0] === PAGE ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('') + '</nav>';
-  else h += '<div style="height:20px"></div>';
+  const G = SITE.groupes, cur = G.find(g => g.pages.some(p => p[0].split('#')[0] === PAGE));
+  let h = `<nav class="site" aria-label="Site"><a class="home" href="index.html">${SITE.titre}</a><div class="chs">`
+    + G.map(g => `<a href="${g.pages[0][0]}"${g === cur ? ' aria-current="true"' : ''}>${g.titre}</a>`).join('') + '</div></nav>';
+  if (cur && cur.pages.length > 1) h += `<nav class="subnav" aria-label="${cur.titre}">` + cur.pages.map(p => `<a href="${p[0]}"${p[0] === PAGE ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('') + '</nav>';
   return h;
 }
 function sitePager() {
   const S = SITE.seances, i = S.findIndex(p => p[0] === PAGE); if (i < 0) return '';
   let s = '<nav class="pager" aria-label="Séance précédente ou suivante">';
-  if (i > 0) s += `<a class="prev" href="${S[i - 1][0]}"><small>← Séance ${S[i - 1][1]}</small><b>${S[i - 1][2]}</b></a>`;
-  if (i < S.length - 1) s += `<a class="next" href="${S[i + 1][0]}"><small>Séance ${S[i + 1][1]} →</small><b>${S[i + 1][2]}</b></a>`;
-  else s += '<a class="next" href="cartes.html"><small>Réviser →</small><b>Cartes et QCM</b></a>';
+  if (i > 0) s += `<a class="prev" href="${S[i - 1][0]}"><small>← Séance ${S[i - 1][1]}</small>${S[i - 1][2]}</a>`;
+  s += i < S.length - 1 ? `<a class="next" href="${S[i + 1][0]}"><small>Séance ${S[i + 1][1]} →</small>${S[i + 1][2]}</a>` : '<a class="next" href="tableaux.html"><small>Ensuite →</small>Reconstruire le TES et le TEE</a>';
   return s + '</nav>';
 }
 function siteFill() {
   const n = document.getElementById('site-nav'); if (n) n.outerHTML = siteNav();
   const p = document.getElementById('site-pager'); if (p) p.outerHTML = sitePager();
-  const f = document.getElementById('site-foot'); if (f) f.outerHTML = `<footer>${SITE.auteur}. ${SITE.titre}, ${SITE.sous}, Université Paris Dauphine-PSL. Les cas et les chiffres des exercices sont fictifs.</footer>`;
-  const me = SITE.seances.find(x => x[0] === PAGE), h = document.querySelector('header.top > div');
-  if (me && h && !h.querySelector('.kicker')) h.insertAdjacentHTML('afterbegin', `<p class="kicker"><span>Séance ${me[1]}</span><span>Environ ${me[3]} min</span></p>`);
+  const f = document.getElementById('site-foot'); if (f) f.outerHTML = `<footer>${SITE.auteur}. ${SITE.titre}, ${SITE.sous}, Université Paris Dauphine-PSL. Les économies, les cas et les chiffres des exercices sont fictifs.</footer>`;
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', siteFill); else siteFill();
 
@@ -56,17 +50,6 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pop = el => { if (!el || reduce) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
 const fr = (n, d = 2) => { const r = Math.round(n * 10 ** d) / 10 ** d, v = Object.is(r, -0) ? 0 : r; let [i, f] = Math.abs(v).toFixed(d).split('.'); f = f ? f.replace(/0+$/, '') : ''; i = i.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (v < 0 ? '−' : '') + i + (f ? ',' + f : ''); };
 const NS = 'http://www.w3.org/2000/svg';
-function Defis(n) {
-  const done = Array(n).fill(false);
-  const sync = () => {
-    done.forEach((v, i) => { const d = $('#d' + i); if (d) d.classList.toggle('ok', v); });
-    const k = done.filter(Boolean).length, dots = $('#dots');
-    if (dots) dots.innerHTML = done.map((_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('');
-    const t = $('#scoreTxt'); if (t) t.textContent = k === n ? `Les ${n} défis sont réussis` : `${k} défi${k > 1 ? 's' : ''} réussi${k > 1 ? 's' : ''} sur ${n}`;
-  };
-  sync();
-  return { done, sync, win(i, html) { if (done[i]) return false; done[i] = true; if (html != null) { const f = $('#f' + i); if (f) f.innerHTML = html; } sync(); pop($('#d' + i)); return true; } };
-}
 /* ---------- Exercices tirés au hasard ----------
    gen() renvoie { enonce, q: [{ label, ans, tol? }], sol } */
 function lireNombre(s) {
@@ -83,7 +66,7 @@ function Exercice(sel, gen, o = {}) {
   root.innerHTML = (o.bare ? '' : `<h2>S'entraîner</h2>
     <p class="intro">${o.intro || 'Un exercice avec de nouvelles valeurs à chaque tirage. Donne tes réponses arrondies à deux décimales ; une fraction comme 10/3 est acceptée.'}</p>`) + `
     <div class="card pad exo">
-      <div class="exo-head"><span class="exo-n"></span><button class="btn ghost" data-a="new">${o.bare ? 'Nouvelles valeurs' : 'Nouvel exercice'}</button></div>
+      <div class="exo-head"><span class="exo-n"></span>${o.fixe ? '' : `<button class="btn ghost" data-a="new">${o.bare ? 'Nouvelles valeurs' : 'Nouvel exercice'}</button>`}</div>
       <div class="exo-enonce"></div><ol class="exo-q"></ol>
       <div class="row"><button class="btn" data-a="check">Vérifier</button><button class="btn ghost" data-a="sol">Voir la correction</button></div>
       <div class="fbk" hidden aria-live="polite"></div>
@@ -92,7 +75,7 @@ function Exercice(sel, gen, o = {}) {
   const q = s => root.querySelector(s);
   function draw() {
     ex = gen(); k++;
-    q('.exo-n').textContent = o.titre || (`Exercice n° ${k}` + (reussis ? ` · ${reussis} réussi${reussis > 1 ? 's' : ''} sans faute` : ''));
+    q('.exo-n').textContent = o.titre != null ? o.titre : (`Tirage n° ${k}` + (reussis ? ` · ${reussis} réussi${reussis > 1 ? 's' : ''} sans faute` : ''));
     q('.exo-enonce').innerHTML = ex.enonce;
     q('.exo-q').innerHTML = ex.q.map((x, i) => `<li><label for="${uid}${i}">${x.label}</label><input id="${uid}${i}" inputmode="decimal" autocomplete="off"><span class="mk" aria-live="polite"></span><small class="dg" hidden></small></li>`).join('');
     q('.fbk').hidden = true; const so = q('.exo-sol'); so.hidden = true;
@@ -115,12 +98,12 @@ function Exercice(sel, gen, o = {}) {
     const f = q('.fbk'); f.hidden = false;
     const tot = ex.q.length;
     if (n === tot) {
-      f.className = 'fbk ok'; f.innerHTML = '<b>Tout est juste.</b> ' + (ex.graph ? 'Affiche la correction pour voir le graphique de l\'exercice, ou tire-en un nouveau.' : 'Tire un nouvel exercice pour t\'entraîner encore.');
-      if (!ex.done) { ex.done = true; reussis++; if (!o.titre) q('.exo-n').textContent = `Exercice n° ${k} · ${reussis} réussi${reussis > 1 ? 's' : ''} sans faute`; if (o.onWin) o.onWin(); }
+      f.className = 'fbk ok'; f.innerHTML = 'Tout est juste. ' + (o.fixe ? '' : 'Tire de nouvelles valeurs pour t\'entraîner encore.');
+      if (!ex.done) { ex.done = true; reussis++; if (o.titre == null) q('.exo-n').textContent = `Tirage n° ${k} · ${reussis} réussi${reussis > 1 ? 's' : ''} sans faute`; if (o.onWin) o.onWin(); }
       pop(f);
     } else {
       f.className = 'fbk ko';
-      f.innerHTML = `<b>${n} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''} sur ${tot}.</b> ` + (vide ? `${vide} question${vide > 1 ? 's' : ''} sans réponse. ` : '') + 'Corrige les cases en rouge, ou affiche la correction.';
+      f.innerHTML = `${n} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''} sur ${tot}. ` + (vide ? `${vide} question${vide > 1 ? 's' : ''} sans réponse. ` : '') + 'Corrige les cases en rouge, ou affiche la correction.';
     }
   }
   root.addEventListener('click', e => {
@@ -169,7 +152,7 @@ function Tri(sel, items, cats, o = {}) {
     root.querySelectorAll('.tri-c .opt').forEach((b, j) => { b.disabled = true; if (j === x[1]) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
     if (good) { ok++; streak++; best = Math.max(best, streak); } else { streak = 0; errs.push(x); }
     const f = q('.fbk'); f.hidden = false; f.className = 'fbk ' + (good ? 'ok' : 'ko');
-    f.innerHTML = `<b>${good ? 'Exact.' : 'Non : ' + cats[x[1]] + '.'}</b> ${x[2]}`;
+    f.innerHTML = `${good ? 'Exact.' : 'Non : ' + cats[x[1]] + '.'} ${x[2]}`;
     if (good) pop(f);
     q('.prog').innerHTML = prog(k);
     const nb = q('[data-a="next"]'); nb.hidden = false; nb.textContent = i < n - 1 ? 'Suivant' : 'Voir le bilan'; nb.focus();

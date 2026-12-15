@@ -13,18 +13,12 @@
 <div class="wrap">
   <div id="site-nav"></div>
   <header class="top">
-    <div>
-      <h1>Agents et opérations</h1>
-      <p class="lede">Qui fait partie de l'économie nationale, dans quel secteur le ranger, et quelle opération il réalise. La base de tout le reste.</p>
-    </div>
+    <h1>Agents et opérations</h1>
+    <p class="lede">Qui fait partie de l'économie nationale, dans quel secteur le ranger, et quelle opération il réalise. La base de tout le reste. <a href='fiches.html#s1'>Fiche de la séance</a>.</p>
   </header>
-  <details class="fiche" open><summary>Fiche de la séance <small>notions, formules, pièges, méthodes</small></summary>
-    <div class="fiche-grid"><div class="fbox"><div class="ft">Notions</div><div class="fc"><ul><li>Une unité est <b>résidente</b> si son centre d'intérêt économique est sur le territoire économique depuis un an ou plus. La nationalité ne compte pas.</li><li>Deux nomenclatures : les <b>branches</b> regroupent des unités de production homogènes (un seul produit) ; les <b>secteurs institutionnels</b> regroupent des centres de décision entiers.</li><li>Six secteurs : ménages (entrepreneurs individuels compris), SNF, SF, APU, ISBLSM, et le reste du monde pour les non-résidents.</li><li>Une production est <b>marchande</b> si son prix couvre au moins 50 % de ses coûts. Le statut juridique ne décide pas du secteur.</li><li>Trois catégories d'opérations : sur les <b>produits</b>, de <b>répartition</b> (primaire ou secondaire), <b>financières</b>.</li></ul></div></div><div class="fbox form"><div class="ft">Formules</div><div class="fc"><p class="eq">valeur = quantité × prix</p><p class="eq">1 + g<sub>valeur</sub> = (1 + g<sub>volume</sub>)(1 + g<sub>prix</sub>)</p><p class="eq">g<sub>valeur</sub> ≈ g<sub>volume</sub> + g<sub>prix</sub></p><p>Le PIB en valeur est aux prix courants ; en volume, aux prix d'une année de référence.</p></div></div><div class="fbox warn"><div class="ft">Pièges à éviter</div><div class="fc"><ul><li>Confondre résidence et nationalité, territoire économique et territoire géographique.</li><li>Classer une entreprise publique marchande (SNCF) dans les APU, ou un artisan dans les SNF.</li><li>Classer un prêt en opération de répartition : le prêt est une opération financière, seuls les intérêts sont une répartition.</li><li>Confondre branche et secteur.</li></ul></div></div></div>
-    <div class="methode"><p>Méthode · classer un agent</p><ol><li>Est-il résident ? Centre d'intérêt et durée d'un an, sans regarder la nationalité.</li><li>Quelle est sa fonction principale ? Pour une unité publique ou une association, appliquer le critère des 50 %.</li><li>Une entreprise individuelle (artisan, profession libérale, exploitation familiale) va dans les ménages.</li></ol></div><div class="methode"><p>Méthode · classer une opération</p><ol><li>Qu'est-ce qui circule ? Un bien ou un service (OP), un revenu sans contrepartie en produit (OR), une créance ou une dette (OF).</li><li>Pour une OR : rémunération d'un facteur de production (primaire) ou prélèvement et transfert (secondaire) ?</li><li>Retenir la nature principale de l'opération et négliger le paiement qui l'accompagne.</li></ol></div>
-  </details>
   <section class="block"><h2>Ranger les agents</h2><p class="intro">Dans quel secteur institutionnel classer chaque unité ? Dix unités tirées au hasard.</p><div id="tri-agents"></div></section>
   <section class="block"><h2>Classer les opérations</h2><p class="intro">Pour chaque opération, une seule catégorie : celle de sa nature principale.</p><div id="tri-ops"></div></section>
-  <section class="block"><h2>S'entraîner : valeur et volume</h2><p class="intro">Les valeurs changent à chaque tirage. Pourcentages à une décimale.</p><div id="ex-volume"></div></section>
+  <section class="block"><h2>Valeur et volume</h2><p class="intro">Pourcentages à une décimale.</p><div id="ex-volume"></div></section>
   <div id="site-pager"></div>
   <div id="site-foot"></div>
 </div>
@@ -70,7 +64,7 @@ Tri('#tri-ops', [
  ['Un chômeur touche son allocation', 2, 'Prestation sociale : répartition secondaire.']
 ], ['Sur les produits', 'Répartition primaire', 'Répartition secondaire', 'Financière'], { titre: 'Opérations', n: 10 });
 
-Exercice('#ex-volume', GEN.volume.gen, { bare: true, titre: GEN.volume.titre });
+Exercice('#ex-volume', GEN.volume.gen, { bare: true });
 </script>
 </body>
 </html>

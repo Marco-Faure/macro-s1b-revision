@@ -10,22 +10,18 @@
 <script src="exercices.js"></script>
 <style>
 .chrono{display:flex;align-items:center;gap:10px}
-.chrono b{font-family:var(--serif);font-weight:600;font-size:1.8rem;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.chrono b{font-family:var(--serif);font-weight:400;font-size:1.6rem;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.hx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;max-width:none}
+.hx>div:first-child{max-width:64ch}
+.side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .partie{margin-bottom:44px}
-.partie h2 small{font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--muted);margin-left:8px}
-.qc{border-left:3px solid var(--line);padding:4px 0 4px 16px;margin:0 0 18px}
-.qc p{margin:0 0 8px;max-width:74ch}
-.qc .lim{color:var(--muted);font-size:.86rem}
-.qc textarea{font:inherit;font-size:.95rem;width:100%;max-width:74ch;min-height:84px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;resize:vertical}
-.qc textarea:focus{border-color:var(--ink);outline:none}
-.qc .rep{max-width:74ch;margin-top:8px;padding:10px 14px;border-left:3px solid var(--forest);background:var(--forest-soft);border-radius:0 10px 10px 0;font-size:.95rem}
-.qc.vu{border-left-color:var(--forest)}
+.partie h2 small{font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--muted);margin-left:8px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="site-nav"></div>
-  <header class="top">
+  <header class="top hx">
     <div>
       <h1>Sujet type</h1>
       <p class="lede">Un sujet au format de l'examen : questions de cours, exercice sur une filière, analyse de comptes. Les questions et les chiffres changent à chaque tirage. Rédige d'abord, compare ensuite.</p>
